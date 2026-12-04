@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>교수 AI 실습 워크북</title>
+<link rel="stylesheet" href="fonts/pretendard.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="gate">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span>교수 AI 실습 워크북</div>
+  </header>
+  <section class="hero gate-hero"><div class="wrap">
+    <span class="stamp">🔐 FACULTY AI WORKSHOP</span>
+    <h1>교수 AI <span class="hl">실습 워크북</span></h1>
+    <p class="sub">연수 참여자 전용 자료입니다. 안내받은 비밀번호를 입력해 주세요.</p>
+    <form class="gate-card" id="gate-form" autocomplete="off">
+      <label for="pw">비밀번호</label>
+      <div class="gate-row">
+        <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required>
+        <button type="submit" id="gate-btn">열기</button>
+      </div>
+      <label class="remember"><input type="checkbox" id="remember" checked> 이 기기에서 기억하기</label>
+      <p class="gate-msg" id="gate-msg" role="alert"></p>
+    </form>
+  </div></section>
+  <footer>FlowDX · 교육·컨설팅</footer>
+</div>
+<div id="app" hidden></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -134,7 +134,7 @@
   var MIME = { pdf: 'application/pdf', zip: 'application/zip', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
   function fetchFile(a) {
     var url = a.dataset.enc, name = a.dataset.name, ext = name.split('.').pop().toLowerCase();
-    var view = false, win = null; // 새 탭 보기는 브라우저마다 막히는 경우가 있어 모두 바로 받기로 처리
+    var view = a.dataset.view === '1', win = null;
     if (view) { try { win = window.open('', '_blank'); if (win) win.document.write('<p style="font-family:sans-serif;padding:20px">자료를 여는 중…</p>'); } catch (e) { win = null; } }
     a.classList.add('busy');
     return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.arrayBuffer(); }).then(function (buf) {
@@ -143,9 +143,9 @@
     }).then(function (plain) {
       var blob = new Blob([plain], { type: MIME[ext] || 'application/octet-stream' });
       var href = URL.createObjectURL(blob);
-      if (win) { win.location.href = href; }
+      if (win) { try { win.location.replace(href); } catch (e) { win.close(); var d0 = document.createElement('a'); d0.href = href; d0.download = name; document.body.appendChild(d0); d0.click(); d0.remove(); } }
       else { var d = document.createElement('a'); d.href = href; d.download = name; document.body.appendChild(d); d.click(); d.remove(); }
-      setTimeout(function () { URL.revokeObjectURL(href); }, 60000);
+      setTimeout(function () { URL.revokeObjectURL(href); }, view ? 600000 : 60000);
     }).catch(function () {
       if (win) win.close();
       // 기억해 둔 키가 예전 것이면 풀리지 않으므로, 키를 지우고 비밀번호를 다시 받습니다.

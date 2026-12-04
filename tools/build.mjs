@@ -51,12 +51,14 @@ const names = existsSync(srcFiles) ? readdirSync(srcFiles) : [];
 const hashed = (name) => createHash('sha256').update(name).digest('hex').slice(0, 16) + '.enc';
 for (const name of names) html = html.split(`files/${name}.enc`).join(`files/${hashed(name)}`);
 
-const siteSalt = crypto.getRandomValues(new Uint8Array(16));
+// 이전 빌드의 salt를 재사용해, 이미 비밀번호를 기억한 기기의 키가 다시 빌드해도 계속 맞도록 합니다.
+const prevSalt = (f) => { try { return new Uint8Array(Buffer.from(JSON.parse(readFileSync(join(OUT, f), 'utf8')).salt, 'base64')); } catch (e) { return null; } };
+const siteSalt = prevSalt('content.enc') || crypto.getRandomValues(new Uint8Array(16));
 const siteKey = await deriveKey(SITE_PW, siteSalt);
 const c = await seal(siteKey, enc.encode(html));
 writeFileSync(join(OUT, 'content.enc'), JSON.stringify({ v: 1, iter: ITER, salt: b64(siteSalt), iv: b64(c.iv), ct: b64(c.ct) }));
 
-const tSalt = crypto.getRandomValues(new Uint8Array(16));
+const tSalt = prevSalt('teacher.enc') || crypto.getRandomValues(new Uint8Array(16));
 const tKey = await deriveKey(TEACHER_PW, tSalt);
 const t = await seal(tKey, enc.encode(JSON.stringify(fragments)));
 writeFileSync(join(OUT, 'teacher.enc'), JSON.stringify({ v: 1, iter: ITER, salt: b64(tSalt), iv: b64(t.iv), ct: b64(t.ct) }));

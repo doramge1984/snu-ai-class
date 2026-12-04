@@ -134,10 +134,10 @@
   var MIME = { pdf: 'application/pdf', zip: 'application/zip', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
   function fetchFile(a) {
     var url = a.dataset.enc, name = a.dataset.name, ext = name.split('.').pop().toLowerCase();
-    var view = a.dataset.view === '1', win = null;
+    var view = false, win = null; // 새 탭 보기는 브라우저마다 막히는 경우가 있어 모두 바로 받기로 처리
     if (view) { try { win = window.open('', '_blank'); if (win) win.document.write('<p style="font-family:sans-serif;padding:20px">자료를 여는 중…</p>'); } catch (e) { win = null; } }
     a.classList.add('busy');
-    return fetch(url).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.arrayBuffer(); }).then(function (buf) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.arrayBuffer(); }).then(function (buf) {
       var u = new Uint8Array(buf);
       return open(siteKey, u.slice(0, 12), u.slice(12));
     }).then(function (plain) {
@@ -148,7 +148,10 @@
       setTimeout(function () { URL.revokeObjectURL(href); }, 60000);
     }).catch(function () {
       if (win) win.close();
-      alert('자료를 받지 못했어요. 새로고침한 뒤 다시 눌러 주세요.');
+      // 기억해 둔 키가 예전 것이면 풀리지 않으므로, 키를 지우고 비밀번호를 다시 받습니다.
+      forget(KEY_STORE);
+      alert('자료를 열지 못했어요. 비밀번호를 한 번 더 입력해 주세요.');
+      location.replace(location.pathname);
     }).then(function () { a.classList.remove('busy'); });
   }
 

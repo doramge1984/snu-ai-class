@@ -228,3 +228,11 @@ body::after{background:linear-gradient(90deg,#0F0F70 0%,#0F0F70 70%,#C5A86F 70%,
 a{color:#0F0F70}
 /* 단계 사이 여백: 최소 세 줄 */
 .section{margin-bottom:5.4em}
+.hook-box{background:linear-gradient(135deg,#f7f6ee,#fff);border:1px solid #e3d6b3;border-left:5px solid #C5A86F;border-radius:18px;padding:22px 24px;margin:6px 0 22px}
+.hook-title{font-size:1.18rem;font-weight:700;color:#0F0F70;margin-bottom:8px}
+.hook-lead{margin:0 0 14px;color:#2f2a24}
+.hook-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.hook-grid>div{background:#fff;border:1px solid #ecebdf;border-radius:14px;padding:12px 14px}
+.hook-grid b{display:block;color:#0F0F70;margin-bottom:4px}
+.hook-grid span{font-size:.92rem;color:#444}
+.hook-kick{margin:16px 0 0;font-weight:700;color:#0F0F70;font-size:1.05rem;text-align:center}

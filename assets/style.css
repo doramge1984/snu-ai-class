@@ -193,3 +193,6 @@ footer .fdx{font-weight:700;color:var(--navy);text-decoration:none}
 .syl-label{flex-basis:100%;font-weight:600;color:var(--navy);font-size:.88rem}
 .link-card.soft{background:#fff;color:var(--terra);border:1.5px solid #c6dafc;box-shadow:none;padding:8px 16px;font-size:.86rem}
 .link-card.soft:hover{background:#e8f0fe;filter:none}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--navy);color:#fff!important;font-weight:700;text-decoration:none}
+.btn:hover{opacity:.9}
+.muted{color:var(--muted);font-size:.9em}

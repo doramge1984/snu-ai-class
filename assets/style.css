@@ -1,8 +1,8 @@
 /* 교수 AI 실습 워크북 · 공통 스타일 (딜로이트·고려대 웹교안과 같은 계열: 흰 바탕 · Pretendard · 구글 컬러) */
 :root{
   --cream:#ffffff;--cream-2:#f1f3f4;--paper:#ffffff;
-  --navy:#243551;--navy-2:#34496b;--teal:#1e8e3e;--terra:#1967d2;--gold:#4a90e8;
-  --ink:#2f2a24;--muted:#7a7064;--line:#e8eaed;--warn:#c5221f;--warn-soft:#fce8e6;
+  --navy:#0F0F70;--navy-2:#2b2b85;--teal:#1e8e3e;--terra:#0F0F70;--gold:#C5A86F;--beige:#DCDAB2;--beige-soft:#f7f6ee;--silver:#B5B6B6;
+  --ink:#2f2a24;--muted:#666666;--line:#e8eaed;--warn:#c5221f;--warn-soft:#fce8e6;
 }
 *{box-sizing:border-box}
 html{font-size:18px;scroll-behavior:smooth;scroll-padding-top:90px}
@@ -205,3 +205,24 @@ a.home-card:hover{transform:translateY(-3px)}
 .home-card.locked h3{color:#9aa0a6}
 .home-go{display:inline-block;font-weight:700;color:var(--terra)}
 .home-links{margin-top:22px;text-align:center}
+
+/* ===== SNU 색감 (SNU Blue #0F0F70 · Gold #C5A86F · Beige #DCDAB2 · Gray #666 · Silver #B5B6B6) ===== */
+body::after{background:linear-gradient(90deg,#0F0F70 0%,#0F0F70 70%,#C5A86F 70%,#C5A86F 100%)}
+.hero::before{background:radial-gradient(620px 360px at 22% 30%,rgba(220,218,178,.45) 0%,rgba(220,218,178,0) 70%),radial-gradient(560px 340px at 68% 22%,rgba(15,15,112,.07) 0%,rgba(15,15,112,0) 70%)}
+.hl{background:none;-webkit-background-clip:initial;background-clip:initial;color:#0F0F70;border-bottom:3px solid #C5A86F}
+.brand .dot{background:#0F0F70;box-shadow:0 0 0 4px rgba(197,168,111,.45)}
+.tab:hover{border-color:#0F0F70;color:#0F0F70}
+.tab.active{background:#0F0F70!important;color:#fff!important;border-color:#0F0F70!important}
+.tab.active .sub{color:#DCDAB2!important}
+.step-badge,.step-badge.s7,.step-badge.s8{background:#0F0F70;box-shadow:0 5px 14px rgba(15,15,112,.25)}
+.prompt-block{background:#f7f6ee;border-color:#C5A86F}
+.link-card{background:#0F0F70;box-shadow:0 8px 18px rgba(15,15,112,.22)}
+.link-card:hover{background:#2b2b85}
+.progress-fill{background:linear-gradient(90deg,#0F0F70,#C5A86F)}
+.thanks{background:#f7f6ee}
+.tip-card,.home-card{box-shadow:0 6px 20px rgba(15,15,112,.06),0 0 0 1px #ecebdf}
+.tip-tag{color:#8a6f3a}
+.stamp{border-color:#DCDAB2}
+.btn{background:#0F0F70}
+.home-go{color:#0F0F70}
+a{color:#0F0F70}

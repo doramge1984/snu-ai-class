@@ -226,3 +226,5 @@ body::after{background:linear-gradient(90deg,#0F0F70 0%,#0F0F70 70%,#C5A86F 70%,
 .btn{background:#0F0F70}
 .home-go{color:#0F0F70}
 a{color:#0F0F70}
+/* 단계 사이 여백: 최소 세 줄 */
+.section{margin-bottom:5.4em}

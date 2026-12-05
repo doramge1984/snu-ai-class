@@ -194,7 +194,7 @@
 
   function initApp() {
     document.querySelectorAll('#tabbar .tab').forEach(function (t) {
-      t.addEventListener('click', function () { if (t.classList.contains('locked')) { lockedNote(); return; } showPane(t.dataset.pane); });
+      t.addEventListener('click', function () { if (t.classList.contains('locked') && !document.body.classList.contains('teacher')) { lockedNote(); return; } showPane(t.dataset.pane); });
     });
     buildOverview();
     try { monSteps = JSON.parse(localStorage.getItem(STEP_STORE) || '{}') || {}; } catch (e) { monSteps = {}; }

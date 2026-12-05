@@ -161,14 +161,14 @@
     document.querySelectorAll('.teacher-slot').forEach(function (s) { s.innerHTML = frags[+s.dataset.slot] || ''; });
     document.body.classList.add('teacher');
     var off = document.getElementById('teacher-off'); if (off) off.addEventListener('click', function () { setTeacher(false); });
-    var link = document.getElementById('teacher-link'); if (link) link.textContent = '강사 모드 끄기';
+    var link = document.getElementById('teacher-link'); if (link) { var lb = link.querySelector('.tl-label'); (lb || link).textContent = '강사 모드 끄기'; }
   }
   function setTeacher(on) {
     if (on) return;
     forget(TKEY_STORE); teacherFrags = null;
     document.querySelectorAll('.teacher-slot').forEach(function (s) { s.innerHTML = ''; });
     document.body.classList.remove('teacher');
-    var link = document.getElementById('teacher-link'); if (link) link.textContent = '강사 모드';
+    var link = document.getElementById('teacher-link'); if (link) { var lb = link.querySelector('.tl-label'); (lb || link).textContent = '강사 모드'; }
   }
   function teacherWithKey(meta, key) {
     return open(key, b64ToBytes(meta.iv), b64ToBytes(meta.ct)).then(function (buf) {

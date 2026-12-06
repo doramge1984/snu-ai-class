@@ -26,7 +26,7 @@
  function josa(w,a,b){var ch=w.charCodeAt(w.length-1);var mk=baeMark(w);if(ch>=0xAC00&&ch<=0xD7A3)return mk+(((ch-0xAC00)%28)?a:b);return mk+a+'('+b+')';}
  function val(f,n){var el=f.elements.namedItem(n);return el?el.value.trim():'';}
  function build(){var f=document.getElementById('bae-short-form');if(!f)return '';
-  var A=val(f,'criteria')||'구성의 체계성·논리성과 분석의 정합성·정확성·풍부성';
+  var A=val(f,'criteria')||'구성의 체계성 및 논리성, 분석의 정합성, 분석의 정확성, 분석의 풍부성';
   var B=val(f,'levels')||'우수·보통·미흡·근거 미제시';
   var C=val(f,'exclude');
   var t='이 과제 안내로 보고서 채점용 루브릭 초안을 만들어 줘. '+baeMark(A)+'에 대해 '+baeMark(B)+'의 기준을 구체적으로 써 줘. ';
@@ -47,9 +47,7 @@
 })();
 
 (function(){'use strict';
- var PRESET={'구성의 체계성·논리성과 분석의 정합성·정확성·풍부성':['구성의 체계성·논리성','분석의 정합성','분석의 정확성','분석의 풍부성'],
-  '분석의 정합성·정확성·풍부성':['분석의 정합성','분석의 정확성','분석의 풍부성']};
- function items(t){t=t.trim();if(PRESET[t])return PRESET[t].slice();return t.split(/\s*(?:,|、|·|\/)\s*/).filter(function(x){return x;});}
+ function items(t){return t.trim().split(/\s*(?:,|、|，)\s*/).filter(function(x){return x;});}
  function splitScores(n){var base=Math.floor(100/n),r=100-base*n;var a=[];for(var i=0;i<n;i++)a.push(base+(i<r?1:0));return a;}
  window.baeBuildShortWeights=function(){var f=document.getElementById('bae-short-form');var box=document.getElementById('bae-short-weights');if(!f||!box)return;
   var on=f.elements.namedItem('withWeights').checked;box.hidden=!on;if(!on){return;}

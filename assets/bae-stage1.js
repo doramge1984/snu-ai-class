@@ -1,8 +1,18 @@
 (function(){'use strict';
  var names=['structure','coherence','accuracy','richness','collaboration','deadline'];
- var labels=['구성의 체계성 및 논리성','분석의 정합성','분석의 정확성','분석의 풍부성','협업 (Excel 교수자 별도 입력)','마감 준수 (Excel 교수자 별도 입력)'];
- function model(){var f=document.getElementById('bae-weight-form');if(!f)return null;var values=names.map(function(n){var s=f.elements.namedItem(n).value.trim();return s===''?null:Number(s);});var total=Number(f.elements.namedItem('total').value);var filled=values.every(function(v){return v!==null&&Number.isFinite(v)&&v>=0;});var sum=values.reduce(function(a,v){return a+(Number.isFinite(v)?v:0);},0);return{values:values,total:total,sum:sum,valid:filled&&Number.isFinite(total)&&total>0&&Math.abs(sum-total)<0.000001};}
- function prompt(m){return '아래는 내가 정한 배점이야. 방금 수정한 보고서 루브릭에 반영하고, 평가요소별 수준에 따른 점수 기준을 제안해 줘. 내가 확인할 수 있도록 배점 합계와 수준별 점수 기준을 보여 줘.\n\n전체 만점: '+m.total+'점\n'+labels.map(function(l,i){return l+': '+m.values[i]+'점';}).join('\n')+'\n\n협업과 마감 준수는 보고서 평가 루브릭에서 제외하고 Excel의 교수자 별도 입력 항목으로 남겨 줘. 이 두 항목의 실제 점수는 AI가 채우지 마. 배점 0인 항목은 총점에서 제외하고, 미입력 점수를 0점으로 처리하지 마. 정해진 배점을 임의로 바꾸거나 실제 보고서를 채점하지 마.';}
- window.baePaintWeights=function(){var m=model();if(!m)return;document.getElementById('bae-weight-status').textContent=m.valid?'입력한 배점 합계 '+m.sum+'점 / 전체 만점 '+m.total+'점 — 프롬프트를 복사할 수 있습니다.':'입력한 배점 합계 '+m.sum+'점. 모든 칸을 입력하고 전체 만점과 맞춰 주세요.';document.getElementById('bae-weight-preview').textContent=m.valid?prompt(m):'입력한 배점이 모두 채워지고 전체 만점과 같아지면 프롬프트가 표시됩니다.';};
- window.baeCopyWeights=function(btn){var m=model();if(!m||!m.valid){window.baePaintWeights();return;}var t=prompt(m);function done(){btn.textContent='복사 완료 — Codex에 붙여넣으세요';}function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();if(ok)done();else{document.getElementById('bae-weight-preview').textContent=t;btn.textContent='아래 요청 내용을 선택해 복사하세요';}}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done).catch(fallback);else fallback();};
+ var defaults=['구성의 체계성 및 논리성','분석의 정합성','분석의 정확성','분석의 풍부성','협업 (Excel 교수자 별도 입력)','마감 준수 (Excel 교수자 별도 입력)'];
+ function model(){var f=document.getElementById('bae-weight-form');if(!f)return null;
+  var labels=names.map(function(n,i){var el=f.elements.namedItem('label_'+n);var s=el?el.value.trim():'';return s||defaults[i];});
+  var values=names.map(function(n){var s=f.elements.namedItem(n).value.trim();return s===''?null:Number(s);});
+  var total=Number(f.elements.namedItem('total').value);
+  var filled=values.every(function(v){return v!==null&&Number.isFinite(v)&&v>=0;});
+  var sum=values.reduce(function(a,v){return a+(Number.isFinite(v)?v:0);},0);
+  return{labels:labels,values:values,total:total,sum:sum,valid:filled&&Number.isFinite(total)&&total>0&&Math.abs(sum-total)<0.000001};}
+ function prompt(m){return '아래는 내가 정한 배점이야. 방금 수정한 보고서 루브릭에 반영하고, 평가요소별 수준에 따른 점수 기준을 제안해 줘. 내가 확인할 수 있도록 배점 합계와 수준별 점수 기준을 보여 줘.\n\n전체 만점: '+m.total+'점\n'+m.labels.map(function(l,i){return l+': '+m.values[i]+'점';}).join('\n')+'\n\n협업과 마감 준수는 보고서 평가 루브릭에서 제외하고 Excel의 교수자 별도 입력 항목으로 남겨 줘. 이 두 항목의 실제 점수는 AI가 채우지 마. 배점 0인 항목은 총점에서 제외하고, 미입력 점수를 0점으로 처리하지 마. 정해진 배점을 임의로 바꾸거나 실제 보고서를 채점하지 마.';}
+ window.baePaintWeights=function(){var m=model();if(!m)return;
+  var st=document.getElementById('bae-weight-status');
+  st.textContent=m.valid?'배점 합계 '+m.sum+'점 / 전체 만점 '+m.total+'점 ✓ 복사할 수 있어요':'배점 합계 '+m.sum+'점 — 모든 칸을 채우고 전체 만점('+(Number.isFinite(m.total)?m.total:'?')+'점)과 맞춰 주세요';
+  st.className=m.valid?'bae-sum ok':'bae-sum warn';
+  document.getElementById('bae-weight-preview').textContent=m.valid?prompt(m):'배점 합계가 전체 만점과 같아지면 프롬프트가 다시 나타나요.';};
+ window.baeCopyWeights=function(btn){var m=model();if(!m||!m.valid){window.baePaintWeights();return;}var t=prompt(m);function done(){btn.textContent='복사 완료 — 코덱스에 붙여넣으세요';}function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();if(ok)done();else{btn.textContent='오른쪽 프롬프트를 선택해 복사하세요';}}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done).catch(fallback);else fallback();};
 })();

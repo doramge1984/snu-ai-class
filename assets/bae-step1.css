@@ -292,3 +292,10 @@ img[onclick^="baeZoom"]{max-height:340px;object-fit:cover;object-position:top}
 .bz-wrap{position:relative;display:block}
 .bz-wrap:after{content:"🔍 클릭하면 전체 보기";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(43,43,51,.82);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;pointer-events:none}
 .bz-wrap.tall:before{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,rgba(255,255,255,.95));pointer-events:none;border-radius:0 0 10px 10px}
+/* 단계 안 강사 메모·캡처는 글 아래로 한 줄씩 */
+#pane-gptapp .step-item{flex-wrap:wrap}
+#pane-gptapp .step-item>p{flex:1 1 0;min-width:0}
+#pane-gptapp .step-item>.teacher-slot,#pane-gptapp .step-item>div:not(.step-num){flex:0 0 100%;padding-left:40px;box-sizing:border-box}
+#pane-gptapp .step-item .teacher-slot>div[style*="grid-template-columns"]{display:block!important}
+#pane-gptapp .step-item .teacher-slot>div[style*="grid-template-columns"]>img{display:block;max-width:640px;margin:0 0 12px}
+#pane-gptapp .step-item .teacher-slot img{max-width:640px}

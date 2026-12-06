@@ -135,3 +135,16 @@
 .bae-deck .bd-flow span{background:#fff;border:2px solid #e3d6b3;border-radius:12px;padding:.4em .8em;font-weight:700;color:#2b2b33}
 .bae-deck .bd-flow i{font-style:normal;color:#a8873f;font-weight:800}
 .bae-deck .bd-note{font-size:clamp(13px,1.2vw,18px);color:#6b6b78;margin-top:.8em}
+.bae-deck .bs-row{opacity:1;transform:none}
+.fv-big{max-width:1150px;width:100%}
+.fv-bigtab{display:inline-block;background:#f4d68a;color:#5b4512;font-weight:800;font-size:clamp(15px,1.5vw,22px);padding:.35em 1em;border-radius:14px 14px 0 0}
+.fv-bigbody{background:#fbe7b0;border-radius:0 18px 18px 18px;padding:1em 1.1em 1.2em;box-shadow:0 10px 30px rgba(120,90,20,.18)}
+.fv-rule{background:#fff;border-radius:12px;padding:.5em .9em;font-weight:800;font-size:clamp(14px,1.35vw,20px);color:#2b2b33;display:inline-block;margin-bottom:.8em}
+.fv-rule span{font-weight:500;color:#6b6b78;margin-left:.4em}
+.fv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em}
+.fv-sub{display:flex;flex-direction:column}
+.fv-tab{width:42%;height:12px;background:var(--c);border-radius:8px 8px 0 0;opacity:.9}
+.fv-body{background:#fff;border-radius:0 12px 12px 12px;border-top:4px solid var(--c);padding:.7em .7em .8em;flex:1}
+.fv-name{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:clamp(13px,1.2vw,18px);color:#2b2b33}
+.fv-cmd{font-weight:800;color:var(--c);font-size:clamp(14px,1.35vw,20px);margin:.2em 0 .5em}
+.fv-file{background:#f8f6f0;border-radius:8px;padding:.3em .5em;margin:.25em 0;font-size:clamp(12px,1.05vw,16px);color:#3c4043}

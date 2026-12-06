@@ -350,3 +350,14 @@ img[onclick^="baeZoom"]{max-height:340px;object-fit:cover;object-position:top}
 .tf-ctrl .hint{margin-left:auto;font-size:12px;color:#8a7a5c}
 .tf-locked .tf-ctrl .nv,.tf-locked .tf-ctrl .play,.tf-locked .tf-ctrl .fin{display:none}
 @media(max-width:900px){.tf-body{grid-template-columns:1fr;overflow:auto}.tf-rail{flex-direction:row;overflow-x:auto}.tf-rail:before{display:none}.tf-files{grid-template-columns:repeat(2,1fr)}}
+.tf-viz{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:center;width:100%;padding:30px 40px;animation:tfIn .45s ease}
+.tf-vsay{background:linear-gradient(135deg,#c0392b,#e0663a);color:#fff;border-radius:26px 26px 26px 8px;padding:26px 24px;box-shadow:0 18px 36px rgba(192,57,43,.28);transform:perspective(800px) rotateY(8deg)}
+.tf-vsay .k,.tf-vout .k{display:block;font-size:13px;font-weight:800;opacity:.85;margin-bottom:10px}
+.tf-vsay b{display:block;font-size:clamp(18px,1.7vw,24px);line-height:1.45}
+.tf-varr{font-size:44px;color:#c5a86f;font-weight:900}
+.tf-vout{background:#fffdf7;border:1px solid #efe2c6;border-radius:8px 26px 26px 26px;padding:26px 24px;box-shadow:0 18px 36px rgba(90,60,10,.18);transform:perspective(800px) rotateY(-8deg);text-align:center}
+.tf-vout .k{color:#a8873f;opacity:1}
+.tf-vout .i{font-size:54px;line-height:1}
+.tf-vout b{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(17px,1.5vw,22px);margin-top:10px}
+.tf-vout small{display:block;color:#8a7a5c;font-size:13px;margin-top:6px}
+.tf-vnote{grid-column:1/-1;text-align:center;font-weight:800;color:#137333;font-size:15px}

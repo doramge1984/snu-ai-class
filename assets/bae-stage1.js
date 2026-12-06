@@ -77,3 +77,18 @@
   o.addEventListener('click',function(e){if(e.target===o||e.target.classList.contains('bae-lb-close'))close();});
   document.body.appendChild(o);document.body.style.overflow='hidden';document.addEventListener('keydown',esc);o.querySelector('.bae-lb-close').focus();};
 })();
+(function(){'use strict';
+ var st=null;
+ function close(){var o=document.getElementById('bae-slide');if(o)o.remove();document.body.style.overflow='';document.removeEventListener('keydown',key);st=null;}
+ function paint(){if(!st)return;st.rows.forEach(function(r,i){r.classList.toggle('show',i<st.n);});st.ctr.textContent=st.n+' / '+st.rows.length;}
+ function next(){if(st&&st.n<st.rows.length){st.n++;paint();}}
+ function prev(){if(st&&st.n>0){st.n--;paint();}}
+ function key(e){if(e.key==='Escape')close();else if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'||e.key==='Enter'){e.preventDefault();next();}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}}
+ window.baeSlide=function(btn){var src=btn.parentNode.querySelector('.bae-slide-src');if(!src)return;close();
+  var o=document.createElement('div');o.id='bae-slide';o.className='bae-slide';
+  o.innerHTML='<div class="bs-stage">'+src.innerHTML+'</div><div class="bs-bar"><button type="button" data-a="prev">◀ 이전</button><span class="bs-ctr"></span><button type="button" data-a="next">다음 ▶</button><button type="button" data-a="all">전체 보기</button><button type="button" data-a="close">✕ 닫기</button></div>';
+  document.body.appendChild(o);document.body.style.overflow='hidden';
+  st={rows:Array.prototype.slice.call(o.querySelectorAll('.bs-row')),n:0,ctr:o.querySelector('.bs-ctr')};paint();
+  o.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(a==='prev')prev();else if(a==='next')next();else if(a==='all'){st.n=st.rows.length;paint();}else if(a==='close')close();else if(e.target.closest('.bs-stage'))next();});
+  document.addEventListener('keydown',key);};
+})();

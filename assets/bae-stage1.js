@@ -115,3 +115,26 @@ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(fu
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('details,.section-header,.section-head');if(t)setTimeout(scan,50);});})();
 window.baeCar=function(btn,dir){var car=btn.closest('.bz-car'),t=car.querySelector('.bz-track');t.scrollBy({left:dir*t.clientWidth,behavior:'smooth'});};
 document.addEventListener('scroll',function(e){var t=e.target;if(!t.classList||!t.classList.contains('bz-track'))return;var car=t.closest('.bz-car'),c=car&&car.querySelector('.bz-cnt');if(!c)return;var n=t.children.length,i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth))+1;c.textContent=i+' / '+n;},true);
+(function(){'use strict';var st=null,timer=null;
+function $(s,r){return (r||document).querySelector(s)}
+function close(){var o=document.getElementById('tf');if(o)o.remove();document.body.style.overflow='';document.removeEventListener('keydown',key);clearInterval(timer);timer=null;st=null}
+function paint(){var o=st.o,n=st.n,S=st.steps;
+ o.querySelectorAll('.tf-node').forEach(function(b,i){b.classList.toggle('on',i===n);b.classList.toggle('done',n>i||n===S.length)});
+ var f=$('.tf-frame',o),info=$('.tf-info',o);
+ if(n<0){f.innerHTML=st.mission;info.innerHTML=st.intro;return}
+ if(n>=S.length){f.innerHTML=st.finale;info.innerHTML=st.finInfo;return}
+ var s=S[n];f.innerHTML=s.img?'<img alt="" src="'+s.img+'">':'<div class="tf-big">'+s.ic+'</div>';
+ info.innerHTML='<span class="tf-no">STEP '+(n+1<10?'0':'')+(n+1)+'</span><h3 class="tf-title">'+s.t+'</h3>'+(s.say?'<div class="tf-say">“'+s.say+'”</div>':'')+'<p class="tf-desc">'+s.d+'</p><div class="tf-chips">'+s.c.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>';}
+function go(i){if(st.locked)return;st.n=Math.max(-1,Math.min(st.steps.length,i));paint()}
+function key(e){if(e.key==='Escape')close();else if(st&&!st.locked){if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(st.n+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(st.n-1)}else if(e.key===' '){e.preventDefault();toggle()}}}
+function toggle(){var b=$('.tf-ctrl .play',st.o);if(timer){clearInterval(timer);timer=null;b.textContent='▶ 자동 재생';return}b.textContent='⏸ 멈춤';timer=setInterval(function(){if(st.n>=st.steps.length){clearInterval(timer);timer=null;b.textContent='▶ 자동 재생';return}go(st.n+1)},4500)}
+window.baeFlow=function(btn){var src=btn.parentNode.querySelector('.tf-src');if(!src)return;close();
+ var steps=[].map.call(src.querySelectorAll('.tf-step'),function(e){return{t:e.dataset.t,ic:e.dataset.ic,img:e.dataset.img||'',say:e.dataset.say||'',d:e.querySelector('.d').innerHTML,c:(e.dataset.c||'').split('|').filter(Boolean),sub:e.dataset.sub||''}});
+ var o=document.createElement('div');o.id='tf';o.className='tf';var T=document.body.classList.contains('teacher');if(!T)o.classList.add('tf-locked');
+ o.innerHTML='<div class="tf-top"><div class="tf-brand">'+src.dataset.brand+'</div><div class="tf-tools">'+src.dataset.tools.split('|').map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><button class="tf-x" type="button">✕ 닫기</button></div>'+
+  '<div class="tf-body"><h2 class="tf-h">'+src.dataset.h+'</h2><div class="tf-rail">'+steps.map(function(s,i){return '<button class="tf-node" type="button" data-i="'+i+'"><span class="b">'+s.ic+'</span><span class="l">'+s.t+'<small>'+s.sub+'</small></span></button>'}).join('')+'</div><div class="tf-frame"></div><div class="tf-info"></div></div>'+
+  '<div class="tf-ctrl"><button class="play" type="button">▶ 자동 재생</button><button class="nv" type="button" data-d="-1">‹ 이전</button><button class="nv" type="button" data-d="1">다음 ›</button><button class="fin" type="button">🎁 오늘 남는 것</button><span class="hint">→ 다음 · ← 이전 · Space 자동 재생 · 번호를 눌러 이동</span></div>';
+ document.body.appendChild(o);document.body.style.overflow='hidden';
+ st={o:o,n:-1,steps:steps,locked:!T,mission:$('.tf-mission-src',src).innerHTML,intro:$('.tf-intro-src',src).innerHTML,finale:$('.tf-finale-src',src).innerHTML,finInfo:$('.tf-fininfo-src',src).innerHTML};paint();
+ o.addEventListener('click',function(e){var t=e.target;if(t.closest('.tf-x')){close();return}var nd=t.closest('.tf-node');if(nd){go(+nd.dataset.i);return}var nv=t.closest('.nv');if(nv){go(st.n+(+nv.dataset.d));return}if(t.closest('.play')){toggle();return}if(t.closest('.fin')){go(st.steps.length)}});
+ document.addEventListener('keydown',key)};})();

@@ -138,3 +138,13 @@ window.baeFlow=function(btn){var src=btn.parentNode.querySelector('.tf-src');if(
  st={o:o,n:-1,steps:steps,locked:!T,mission:$('.tf-mission-src',src).innerHTML,intro:$('.tf-intro-src',src).innerHTML,finale:$('.tf-finale-src',src).innerHTML,finInfo:$('.tf-fininfo-src',src).innerHTML};paint();
  o.addEventListener('click',function(e){var t=e.target;if(t.closest('.tf-x')){close();return}var nd=t.closest('.tf-node');if(nd){go(+nd.dataset.i);return}var nv=t.closest('.nv');if(nv){go(st.n+(+nv.dataset.d));return}if(t.closest('.play')){toggle();return}if(t.closest('.fin')){go(st.steps.length)}});
  document.addEventListener('keydown',key)};})();
+
+/* 강사 모드를 끄면 강사 전용 탭에서 홈으로 */
+(function(){
+  function check(){
+    if(document.body.classList.contains('teacher'))return;
+    var act=document.querySelector('#tabbar .tab.t-only.active');
+    if(act){var h=document.querySelector('#tabbar .tab[data-pane="home"]');if(h)h.click();}
+  }
+  new MutationObserver(check).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();

@@ -39,3 +39,12 @@
 @keyframes baeGlow{0%,100%{box-shadow:0 0 0 4px rgba(217,48,37,.06),0 8px 22px rgba(217,48,37,.14)}50%{box-shadow:0 0 0 6px rgba(217,48,37,.12),0 10px 28px rgba(217,48,37,.24)}}
 @keyframes baeSweep{0%{left:-40%}60%,100%{left:130%}}
 @media(prefers-reduced-motion:reduce){#bae-short-preview,#bae-short-preview::after{animation:none}}
+.bae-minis{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:flex-start}
+.bae-minis details.more-box{margin:0;padding:0;border:0;background:none;box-shadow:none}
+.bae-minis details.more-box>summary{display:inline-block;list-style:none;cursor:pointer;font-size:.78rem;font-weight:600;padding:6px 13px;border-radius:999px;background:#fff;border:1px solid #c5a86f;color:#7a5f2a}
+.bae-minis details.more-box>summary::-webkit-details-marker{display:none}
+.bae-minis details.more-box>summary::after{content:none}
+.bae-minis details[open]>summary{background:#C5A86F;color:#fff}
+.bae-minis details[open]{flex-basis:100%}
+.bae-minis details[open]>*:not(summary){margin-top:10px}
+.bae-minis .teacher-only:has(details[open]){flex-basis:100%}

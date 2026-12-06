@@ -107,3 +107,4 @@
   o.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(a==='prev')prev();else if(a==='next')next();else if(a==='close')close();else if(e.target.closest('.bd-page')&&!e.target.closest('a'))next();});
   document.addEventListener('keydown',key);};
 })();
+window.baeZoom=function(img){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(20,20,25,.86);z-index:99999;overflow:auto;cursor:zoom-out;padding:3vh 3vw;box-sizing:border-box';var i=document.createElement('img');i.src=img.src;i.alt=img.alt;i.style.cssText='display:block;margin:0 auto;max-width:none;width:min(1600px,94vw);border-radius:10px;background:#fff';o.appendChild(i);function c(){o.remove();document.removeEventListener('keydown',k)}function k(e){if(e.key==='Escape')c()}o.onclick=c;document.addEventListener('keydown',k);document.body.appendChild(o)};

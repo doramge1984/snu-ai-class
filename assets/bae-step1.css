@@ -116,3 +116,6 @@
 .bae-opt-b{background:#f3f7fe;border-color:#aecbfa}
 .bae-opt>p:first-child{font-size:1rem;margin-bottom:10px!important}
 .bae-opt .prompt-block{background:#fff}
+.bae-opt-title{font-weight:800;font-size:1.02rem;color:var(--navy);margin:0 0 10px!important}
+.bae-opt .info-box{margin:12px 0 0}
+.bae-opt .syllabus-row{margin:10px 0!important}

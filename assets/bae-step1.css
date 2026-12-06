@@ -9,6 +9,9 @@
 .bae-row.total span{font-weight:600;color:var(--navy);font-size:.86rem}
 .bae-sum{font-size:.82rem;margin:10px 0 0;padding:8px 10px;border-radius:8px}
 .bae-sum.ok{background:#e6f4ea;color:#137333}.bae-sum.warn{background:#fce8e6;color:#c5221f}
-.bae-prompt-side .prompt-block{margin:0;white-space:pre-wrap;min-height:100%}
+.bae-prompt-side .prompt-block{margin:0;white-space:pre-wrap}
 .bae-prompt-side .btn{margin-top:10px}
 @media(max-width:820px){.bae-weights{grid-template-columns:1fr}}
+.bae-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:.8rem;font-weight:600;color:var(--navy)}
+.bae-field textarea{width:100%;font:inherit;font-size:.86rem;font-weight:400;line-height:1.5;padding:9px 10px;border:1px solid #cfcfc7;border-radius:8px;background:#fff;color:var(--ink);resize:vertical;min-height:44px}
+.bae-field small{font-weight:400;color:var(--muted);font-size:.74rem}

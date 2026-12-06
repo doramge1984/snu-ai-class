@@ -16,3 +16,16 @@
   document.getElementById('bae-weight-preview').textContent=m.valid?prompt(m):'배점 합계가 전체 만점과 같아지면 프롬프트가 다시 나타나요.';};
  window.baeCopyWeights=function(btn){var m=model();if(!m||!m.valid){window.baePaintWeights();return;}var t=prompt(m);function done(){btn.textContent='복사 완료 — 코덱스에 붙여넣으세요';}function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();if(ok)done();else{btn.textContent='오른쪽 프롬프트를 선택해 복사하세요';}}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done).catch(fallback);else fallback();};
 })();
+(function(){'use strict';
+ function josa(w,a,b){var ch=w.charCodeAt(w.length-1);if(ch>=0xAC00&&ch<=0xD7A3)return w+(((ch-0xAC00)%28)?a:b);return w+a+'('+b+')';}
+ function val(f,n){var el=f.elements.namedItem(n);return el?el.value.trim():'';}
+ function build(){var f=document.getElementById('bae-short-form');if(!f)return '';
+  var A=val(f,'criteria')||'구성의 체계성·논리성과 분석의 정합성·정확성·풍부성';
+  var B=val(f,'levels')||'우수·보통·미흡·근거 미제시';
+  var C=val(f,'exclude');
+  var t='이 과제 안내로 보고서 채점용 루브릭 초안을 만들어 줘. '+A+'에 대해 '+B+'의 기준을 구체적으로 써 줘. ';
+  t+=C?josa(C,'은','는')+' 교수자가 별도로 평가하니 제외하고, 배점은 아직 정하지 마.':'배점은 아직 정하지 마.';
+  return t;}
+ window.baePaintShort=function(){var p=document.getElementById('bae-short-preview');if(p)p.textContent=build();};
+ window.baeCopyShort=function(btn){var t=build();function done(){btn.textContent='복사 완료 — 코덱스에 붙여넣으세요';}function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();if(ok)done();else btn.textContent='오른쪽 프롬프트를 선택해 복사하세요';}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done).catch(fb);else fb();};
+})();

@@ -109,3 +109,4 @@
 .bae-sign-sub{font-size:.78rem;color:#6b6b78;margin-top:4px}
 .bae-hook-rule{margin-top:14px;font-size:.86rem;color:#3c4043}
 @media(max-width:760px){.bae-signs{grid-template-columns:repeat(2,1fr)}}
+#pane-gptapp .section{margin-bottom:5em}#pane-gptapp .section-body h3{margin-top:4.5em!important}#pane-gptapp .section-body h3:first-of-type{margin-top:1.5em!important}

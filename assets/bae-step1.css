@@ -553,3 +553,10 @@ img[onclick^="baeZoom"]{max-height:340px;object-fit:cover;object-position:top}
 #tabbar .tab.t-only{display:none}
 body.teacher #tabbar .tab.t-only{display:inline-block;border:1px dashed #d93025;color:#d93025}
 #pane-gift .tip-grid[style*="block"] .tip-card{margin-bottom:1.6em}
+
+/* 잠긴 탭 제목: 연수생에게는 흐리게 */
+body:not(.teacher) #tabbar .tab.locked:is([data-pane="mon"],[data-pane="chulje"],[data-pane="thu"],[data-pane="final"]){color:transparent!important;text-shadow:0 0 8px rgba(60,64,67,.55);user-select:none}
+body:not(.teacher) #tabbar .tab.locked:is([data-pane="mon"],[data-pane="chulje"],[data-pane="thu"],[data-pane="final"]) .sub{color:transparent!important;text-shadow:0 0 6px rgba(60,64,67,.4)}
+/* 푸터 카카오톡 버튼 */
+footer a.kakao-btn{display:inline-block;background:#FEE500;color:#191919!important;font-weight:700;text-decoration:none;padding:4px 12px;border-radius:999px;margin:0 2px}
+footer a.kakao-btn:hover{filter:brightness(.96)}

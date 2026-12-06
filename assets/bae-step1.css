@@ -97,3 +97,4 @@
 .bae-slide .bs-stage{padding:3vh 7vw 2vh}.bae-slide .bs-row{padding:.18em .5em;font-size:clamp(15px,1.65vw,27px)}.bae-slide .bs-row.note{margin-top:.5em}
 .bae-slide .bs-row{grid-template-columns:minmax(12em,19em) 1fr}.bae-slide .bs-row{font-size:clamp(14px,1.5vw,25px);padding:.14em .5em}
 .bae-slide .bs-row.note{grid-template-columns:1fr;font-size:clamp(14px,1.4vw,22px)}.bae-slide .bs-title{font-size:clamp(26px,3vw,46px);margin:.1em 0 .45em}
+.bae-slide .bs-row span b{color:#1a73e8}.bae-slide .bs-row.note b{color:#1a73e8}

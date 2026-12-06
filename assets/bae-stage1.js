@@ -92,3 +92,18 @@
   o.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(a==='prev')prev();else if(a==='next')next();else if(a==='all'){st.n=st.rows.length;paint();}else if(a==='close')close();else if(e.target.closest('.bs-stage'))next();});
   document.addEventListener('keydown',key);};
 })();
+(function(){'use strict';
+ var st=null;
+ function close(){var o=document.getElementById('bae-deck');if(o)o.remove();document.body.style.overflow='';document.removeEventListener('keydown',key);st=null;}
+ function paint(){st.pages.forEach(function(p,i){p.style.display=i===st.n?'flex':'none';});st.ctr.textContent=(st.n+1)+' / '+st.pages.length;}
+ function next(){if(st.n<st.pages.length-1){st.n++;paint();}}
+ function prev(){if(st.n>0){st.n--;paint();}}
+ function key(e){if(e.key==='Escape')close();else if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'||e.key==='Enter'){e.preventDefault();next();}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev();}}
+ window.baeDeck=function(btn){var src=btn.parentNode.querySelector('.bae-deck-src');if(!src)return;close();
+  var o=document.createElement('div');o.id='bae-deck';o.className='bae-slide bae-deck';
+  o.innerHTML='<div class="bd-pages">'+src.innerHTML+'</div><div class="bs-bar"><button type="button" data-a="prev">◀ 이전</button><span class="bs-ctr"></span><button type="button" data-a="next">다음 ▶</button><button type="button" data-a="close">✕ 닫기</button></div>';
+  document.body.appendChild(o);document.body.style.overflow='hidden';
+  st={pages:Array.prototype.slice.call(o.querySelectorAll('.bd-page')),n:0,ctr:o.querySelector('.bs-ctr')};paint();
+  o.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(a==='prev')prev();else if(a==='next')next();else if(a==='close')close();else if(e.target.closest('.bd-page')&&!e.target.closest('a'))next();});
+  document.addEventListener('keydown',key);};
+})();

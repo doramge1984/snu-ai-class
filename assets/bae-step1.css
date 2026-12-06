@@ -119,3 +119,19 @@
 .bae-opt-title{font-weight:800;font-size:1.02rem;color:var(--navy);margin:0 0 10px!important}
 .bae-opt .info-box{margin:12px 0 0}
 .bae-opt .syllabus-row{margin:10px 0!important}
+.bae-deck .bd-pages{flex:1;display:flex;overflow:auto}
+.bae-deck .bd-page{flex:1;flex-direction:column;justify-content:safe center;padding:4vh 8vw;cursor:pointer;gap:.4em}
+.bae-deck .bd-kicker{color:#a8873f;font-weight:700;letter-spacing:.06em;font-size:clamp(13px,1.3vw,19px)}
+.bae-deck .bd-title{font-size:clamp(26px,3.4vw,52px);font-weight:800;line-height:1.25;color:#2b2b33;margin:.1em 0 .5em}
+.bae-deck .bd-title em{font-style:normal;color:#c0392b}
+.bae-deck .bd-text{font-size:clamp(16px,1.7vw,26px);line-height:1.65;color:#3c4043}
+.bae-deck .bd-text b{color:#1a73e8}
+.bae-deck .bd-big{font-size:clamp(22px,2.6vw,40px);font-weight:800;color:#c0392b;margin:.3em 0}
+.bae-deck table{border-collapse:collapse;font-size:clamp(14px,1.45vw,22px);margin-top:.4em;max-width:1000px}
+.bae-deck th,.bae-deck td{border-bottom:1px solid #e3d6b3;padding:.45em .8em;text-align:left;color:#2b2b33}
+.bae-deck th{color:#7a5f2a;font-weight:700}
+.bae-deck td code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#c0392b;font-weight:700}
+.bae-deck .bd-flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;font-size:clamp(15px,1.6vw,24px);margin:.5em 0}
+.bae-deck .bd-flow span{background:#fff;border:2px solid #e3d6b3;border-radius:12px;padding:.4em .8em;font-weight:700;color:#2b2b33}
+.bae-deck .bd-flow i{font-style:normal;color:#a8873f;font-weight:800}
+.bae-deck .bd-note{font-size:clamp(13px,1.2vw,18px);color:#6b6b78;margin-top:.8em}

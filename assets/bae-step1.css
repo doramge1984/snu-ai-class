@@ -98,3 +98,14 @@
 .bae-slide .bs-row{grid-template-columns:minmax(12em,19em) 1fr}.bae-slide .bs-row{font-size:clamp(14px,1.5vw,25px);padding:.14em .5em}
 .bae-slide .bs-row.note{grid-template-columns:1fr;font-size:clamp(14px,1.4vw,22px)}.bae-slide .bs-title{font-size:clamp(26px,3vw,46px);margin:.1em 0 .45em}
 .bae-slide .bs-row span b{color:#1a73e8}.bae-slide .bs-row.note b{color:#1a73e8}
+.bae-hookmap{margin:6px 0 30px;padding:24px 22px;border-radius:18px;background:linear-gradient(135deg,#fffdf8,#f8f1e3);border:1px solid #e9dcc0}
+.bae-hook-q{font-size:clamp(1.15rem,2.2vw,1.55rem);font-weight:800;line-height:1.45;color:#2b2b33;margin-bottom:18px}
+.bae-hook-q span{color:#d93025}
+.bae-signs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bae-sign{background:#fff;border-radius:14px;padding:14px 12px;border-top:5px solid var(--c);box-shadow:0 6px 16px rgba(0,0,0,.06);text-align:center}
+.bae-sign-ic{font-size:1.6rem;line-height:1}
+.bae-sign-name{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:#5f6368;margin:6px 0 4px}
+.bae-sign-cmd{font-size:1.05rem;font-weight:800;color:var(--c)}
+.bae-sign-sub{font-size:.78rem;color:#6b6b78;margin-top:4px}
+.bae-hook-rule{margin-top:14px;font-size:.86rem;color:#3c4043}
+@media(max-width:760px){.bae-signs{grid-template-columns:repeat(2,1fr)}}

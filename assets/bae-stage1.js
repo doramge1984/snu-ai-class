@@ -11,16 +11,16 @@
   var labels=names.map(function(n,i){var el=f.elements.namedItem('label_'+n);var s=el?el.value.trim():'';return s||defaults[i];});
   var values=names.map(function(n){var s=f.elements.namedItem(n).value.trim();return s===''?null:Number(s);});
   var total=Number(f.elements.namedItem('total').value);
-  var filled=values.every(function(v){return v!==null&&Number.isFinite(v)&&v>=0;});
+  var filled=values.every(function(v){return v===null||(Number.isFinite(v)&&v>=0);});var empty=values.filter(function(v){return v===null;}).length;
   var sum=values.reduce(function(a,v){return a+(Number.isFinite(v)?v:0);},0);
-  return{labels:labels,values:values,total:total,sum:sum,valid:filled&&Number.isFinite(total)&&total>0&&Math.abs(sum-total)<0.000001};}
- function prompt(m){return '아래는 내가 정한 배점이야. 방금 수정한 보고서 루브릭에 반영하고, 평가요소별 수준에 따른 점수 기준을 제안해 줘. 내가 확인할 수 있도록 배점 합계와 수준별 점수 기준을 보여 줘.\n\n전체 만점: '+baeMark(m.total)+'점\n'+m.labels.map(function(l,i){return baeMark(l)+': '+baeMark(m.values[i])+'점';}).join('\n')+'\n\n협업과 마감 준수는 보고서 평가 루브릭에서 제외하고 Excel의 교수자 별도 입력 항목으로 남겨 줘. 이 두 항목의 실제 점수는 AI가 채우지 마. 배점 0인 항목은 총점에서 제외하고, 미입력 점수를 0점으로 처리하지 마. 정해진 배점을 임의로 바꾸거나 실제 보고서를 채점하지 마.';}
+  return{labels:labels,values:values,total:total,sum:sum,empty:empty,valid:filled&&Number.isFinite(total)&&total>0&&Math.abs(sum-total)<0.000001};}
+ function prompt(m){return '아래는 내가 정한 배점이야. 방금 수정한 보고서 루브릭에 반영하고, 평가요소별 수준에 따른 점수 기준을 제안해 줘. 내가 확인할 수 있도록 배점 합계와 수준별 점수 기준을 보여 줘.\n\n전체 만점: '+baeMark(m.total)+'점\n'+m.labels.map(function(l,i){return m.values[i]===null?null:baeMark(l)+': '+baeMark(m.values[i])+'점';}).filter(function(x){return x;}).join('\n')+'\n\n협업과 마감 준수는 보고서 평가 루브릭에서 제외하고 Excel의 교수자 별도 입력 항목으로 남겨 줘. 이 두 항목의 실제 점수는 AI가 채우지 마. 배점 0인 항목은 총점에서 제외하고, 미입력 점수를 0점으로 처리하지 마. 정해진 배점을 임의로 바꾸거나 실제 보고서를 채점하지 마.';}
  window.baePaintWeights=function(){var m=model();if(!m)return;
   var st=document.getElementById('bae-weight-status');
-  st.textContent=m.valid?'배점 합계 '+m.sum+'점 / 전체 만점 '+m.total+'점 ✓ 복사할 수 있어요':'배점 합계 '+m.sum+'점 — 모든 칸을 채우고 전체 만점('+(Number.isFinite(m.total)?m.total:'?')+'점)과 맞춰 주세요';
+  st.textContent=m.valid?'배점 합계 '+m.sum+'점 / 전체 만점 '+m.total+'점 ✓'+(m.empty?' (빈칸 '+m.empty+'개는 프롬프트에서 빠져요)':''):'⚠️ 배점 합계 '+m.sum+'점 / 전체 만점 '+(Number.isFinite(m.total)?m.total:'?')+'점 — 숫자가 맞지 않아요. 그대로 복사하면 AI가 맞춰 달라고 할 수 있어요.';
   st.className=m.valid?'bae-sum ok':'bae-sum warn';
-  var pv=document.getElementById('bae-weight-preview');if(m.valid)baeRender(pv,prompt(m));else pv.textContent='배점 합계가 전체 만점과 같아지면 프롬프트가 다시 나타나요.';if(window.baePaintShort)window.baePaintShort();};
- window.baeCopyWeights=function(btn){var m=model();if(!m||!m.valid){window.baePaintWeights();return;}var t=baePlain(prompt(m));function done(){btn.textContent='복사 완료 — 코덱스에 붙여넣으세요';}function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();if(ok)done();else{btn.textContent='오른쪽 프롬프트를 선택해 복사하세요';}}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done).catch(fallback);else fallback();};
+  var pv=document.getElementById('bae-weight-preview');baeRender(pv,prompt(m));if(window.baePaintShort)window.baePaintShort();};
+ window.baeCopyWeights=function(btn){var m=model();if(!m)return;var t=baePlain(prompt(m));function done(){btn.textContent='복사 완료 — 코덱스에 붙여넣으세요';}function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();if(ok)done();else{btn.textContent='오른쪽 프롬프트를 선택해 복사하세요';}}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done).catch(fallback);else fallback();};
 })();
 (function(){'use strict';
  function josa(w,a,b){var ch=w.charCodeAt(w.length-1);var mk=baeMark(w);if(ch>=0xAC00&&ch<=0xD7A3)return mk+(((ch-0xAC00)%28)?a:b);return mk+a+'('+b+')';}

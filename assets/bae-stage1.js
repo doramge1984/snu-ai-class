@@ -67,3 +67,13 @@
  window.baeShortInput=function(e){var t=e&&e.target;if(t&&(t.name==='criteria'||t.name==='exclude'||t.name==='withWeights'))window.baeBuildShortWeights();window.baeShortSum();orig&&orig();};
  var origSet=window.baeSetField;window.baeSetField=function(btn){origSet(btn);if(btn.getAttribute('data-field')!=='levels')window.baeBuildShortWeights();orig&&orig();};
 })();
+(function(){'use strict';
+ function close(){var o=document.getElementById('bae-lb');if(o)o.remove();document.body.style.overflow='';document.removeEventListener('keydown',esc);}
+ function esc(e){if(e.key==='Escape')close();}
+ window.baeLightbox=function(btn){var src=btn.parentNode.querySelector('.bae-lb-content');if(!src)return;close();
+  var o=document.createElement('div');o.id='bae-lb';o.className='bae-lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML='<div class="bae-lb-box"><button type="button" class="bae-lb-close" aria-label="닫기">✕ 닫기</button><div class="bae-lb-body"></div></div>';
+  o.querySelector('.bae-lb-body').innerHTML=src.innerHTML;
+  o.addEventListener('click',function(e){if(e.target===o||e.target.classList.contains('bae-lb-close'))close();});
+  document.body.appendChild(o);document.body.style.overflow='hidden';document.addEventListener('keydown',esc);o.querySelector('.bae-lb-close').focus();};
+})();

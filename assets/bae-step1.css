@@ -48,3 +48,10 @@
 .bae-minis details[open]{flex-basis:100%}
 .bae-minis details[open]>*:not(summary){margin-top:10px}
 .bae-minis .teacher-only:has(details[open]){flex-basis:100%}
+.bae-pane .bae-pill{font-size:.78rem;font-weight:600;padding:6px 13px;border-radius:999px;background:#fff;border:1px solid #c5a86f;color:#7a5f2a;cursor:pointer}
+.bae-pane .bae-pill:hover{background:#C5A86F;color:#fff}
+.bae-lb{position:fixed;inset:0;z-index:9999;background:rgba(15,15,40,.72);display:flex;align-items:flex-start;justify-content:center;padding:3vh 2vw;overflow:auto}
+.bae-lb-box{position:relative;background:#fff;border-radius:16px;max-width:1100px;width:100%;padding:52px 26px 26px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.bae-lb-close{position:sticky;top:0;float:right;margin:-40px -10px 0 0;font:inherit;font-size:.85rem;font-weight:600;background:#0F0F70;color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;z-index:2}
+.bae-lb-body .cap img{width:100%!important;max-width:100%!important;border:1px solid #ddd!important;border-radius:8px}
+.bae-lb-body .cap{margin:0 0 16px}

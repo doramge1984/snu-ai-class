@@ -30,3 +30,6 @@
 .bae-pane .bae-chip.on{background:#C5A86F;color:#fff;border-color:#C5A86F}
 .bae-short-weights{margin-top:12px;padding:12px;border:1px solid #e3d6b3;border-radius:10px;background:#fff}
 .bae-row[data-kind=pro] input{background:#fbf7ee}
+.bae-3col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0 18px;align-items:stretch}
+.bae-3col .prompt-block{margin:0;font-size:.84rem}
+@media(max-width:900px){.bae-3col{grid-template-columns:1fr}}

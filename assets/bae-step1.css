@@ -29,3 +29,4 @@
 .bae-pane .bae-chip:hover{background:#fbf5e8}
 .bae-pane .bae-chip.on{background:#C5A86F;color:#fff;border-color:#C5A86F}
 .bae-short-weights{margin-top:12px;padding:12px;border:1px solid #e3d6b3;border-radius:10px;background:#fff}
+.bae-row[data-kind=pro] input{background:#fbf7ee}

@@ -33,11 +33,34 @@
   var tg=f.elements.namedItem('withWeights');
   if(!(tg&&tg.checked)){t+=C?josa(C,'은','는')+' 교수자가 별도로 평가하니 제외하고, 배점은 아직 정하지 마.':'배점은 아직 정하지 마.';return t;}
   if(C)t+=josa(C,'은','는')+' 교수자가 별도로 평가하니 AI가 점수를 매기지 마. ';
-  var w=document.getElementById('bae-weight-form');var lines=[];var total='';
-  if(w){var ns=['structure','coherence','accuracy','richness','collaboration','deadline'];total=val(w,'total');
-   ns.forEach(function(n){var l=val(w,'label_'+n),v=val(w,n);if(l&&v!=='')lines.push(baeMark(l)+': '+baeMark(v)+'점');});}
-  t+='아래 배점도 함께 반영해서 평가요소별 수준에 따른 점수 기준까지 제안하고, 배점 합계를 보여 줘. 정해진 배점을 임의로 바꾸지 마.\n\n전체 만점: '+baeMark(total||'?')+'점\n'+lines.join('\n');
+  var rows=document.querySelectorAll('#bae-short-weights .bae-row[data-item]');var lines=[];var sum=0;
+  Array.prototype.forEach.call(rows,function(r){var l=r.querySelector('input[type=text]').value.trim(),v=r.querySelector('input[type=number]').value.trim();if(l&&v!==''){lines.push(baeMark(l)+': '+baeMark(v)+'점');sum+=Number(v)||0;}});
+  t+='아래 배점도 함께 반영해서 평가요소별 수준에 따른 점수 기준까지 제안하고, 배점 합계를 보여 줘. 정해진 배점을 임의로 바꾸지 마.\n\n전체 만점: '+baeMark(sum)+'점\n'+lines.join('\n');
   return t;}
  window.baePaintShort=function(){var p=document.getElementById('bae-short-preview');if(p)baeRender(p,build());};
  window.baeCopyShort=function(btn){var t=baePlain(build());function done(){btn.textContent='복사 완료 — 코덱스에 붙여넣으세요';}function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();if(ok)done();else btn.textContent='오른쪽 프롬프트를 선택해 복사하세요';}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done).catch(fb);else fb();};
+})();
+(function(){'use strict';
+ window.baeSetField=function(btn){var f=document.getElementById('bae-short-form');if(!f)return;var el=f.elements.namedItem(btn.getAttribute('data-field'));if(!el)return;el.value=btn.getAttribute('data-value');
+  var row=btn.parentNode;Array.prototype.forEach.call(row.querySelectorAll('.bae-chip'),function(b){b.classList.toggle('on',b===btn);});
+  if(window.baePaintShort)window.baePaintShort();};
+})();
+
+(function(){'use strict';
+ var PRESET={'구성의 체계성·논리성과 분석의 정합성·정확성·풍부성':['구성의 체계성·논리성','분석의 정합성','분석의 정확성','분석의 풍부성'],
+  '분석의 정합성·정확성·풍부성':['분석의 정합성','분석의 정확성','분석의 풍부성']};
+ function items(t){t=t.trim();if(PRESET[t])return PRESET[t].slice();return t.split(/\s*(?:,|、|·|\/)\s*/).filter(function(x){return x;});}
+ function splitScores(n){var base=Math.floor(100/n),r=100-base*n;var a=[];for(var i=0;i<n;i++)a.push(base+(i<r?1:0));return a;}
+ window.baeBuildShortWeights=function(){var f=document.getElementById('bae-short-form');var box=document.getElementById('bae-short-weights');if(!f||!box)return;
+  var on=f.elements.namedItem('withWeights').checked;box.hidden=!on;if(!on){return;}
+  var list=items(f.elements.namedItem('criteria').value||'');var old={};
+  Array.prototype.forEach.call(box.querySelectorAll('.bae-row[data-item]'),function(r){old[r.getAttribute('data-item')]=r.querySelector('input[type=number]').value;});
+  var def=splitScores(list.length||1);
+  var html='<div class="bae-row head"><span>평가요소 (위 ①에서 가져옴)</span><span style="text-align:right">배점</span></div>';
+  list.forEach(function(it,i){var v=(old[it]!==undefined)?old[it]:def[i];html+='<div class="bae-row" data-item="'+baeEsc(it)+'"><input type="text" value="'+baeEsc(it)+'" aria-label="평가요소"><input type="number" min="0" step="0.5" value="'+baeEsc(v)+'" aria-label="배점"></div>';});
+  html+='<p class="bae-sum ok" id="bae-short-sum"></p>';box.innerHTML=html;window.baeShortSum();};
+ window.baeShortSum=function(){var el=document.getElementById('bae-short-sum');if(!el)return;var s=0;Array.prototype.forEach.call(document.querySelectorAll('#bae-short-weights input[type=number]'),function(i){s+=Number(i.value)||0;});el.textContent='배점 합계 '+s+'점 (이 합계가 전체 만점으로 들어가요)';};
+ var orig=window.baePaintShort;
+ window.baeShortInput=function(e){var t=e&&e.target;if(t&&(t.name==='criteria'||t.name==='withWeights'))window.baeBuildShortWeights();window.baeShortSum();orig&&orig();};
+ var origSet=window.baeSetField;window.baeSetField=function(btn){origSet(btn);if(btn.getAttribute('data-field')==='criteria')window.baeBuildShortWeights();orig&&orig();};
 })();

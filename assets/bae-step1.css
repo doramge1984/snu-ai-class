@@ -111,3 +111,8 @@
 @media(max-width:760px){.bae-signs{grid-template-columns:repeat(2,1fr)}}
 #pane-gptapp .section{margin-bottom:5em}#pane-gptapp .section-body h3{margin-top:4.5em!important}#pane-gptapp .section-body h3:first-of-type{margin-top:1.5em!important}
 .bae-hook-sub{margin:-8px 0 16px;font-size:.92rem;color:#5f6368}
+.bae-opt{border-radius:16px;padding:18px 16px;border:2px solid}
+.bae-opt-a{background:#fff6f5;border-color:#f3a9a2}
+.bae-opt-b{background:#f3f7fe;border-color:#aecbfa}
+.bae-opt>p:first-child{font-size:1rem;margin-bottom:10px!important}
+.bae-opt .prompt-block{background:#fff}

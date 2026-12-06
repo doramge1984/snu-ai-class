@@ -13,7 +13,7 @@
   var st=document.getElementById('bae-weight-status');
   st.textContent=m.valid?'배점 합계 '+m.sum+'점 / 전체 만점 '+m.total+'점 ✓ 복사할 수 있어요':'배점 합계 '+m.sum+'점 — 모든 칸을 채우고 전체 만점('+(Number.isFinite(m.total)?m.total:'?')+'점)과 맞춰 주세요';
   st.className=m.valid?'bae-sum ok':'bae-sum warn';
-  document.getElementById('bae-weight-preview').textContent=m.valid?prompt(m):'배점 합계가 전체 만점과 같아지면 프롬프트가 다시 나타나요.';};
+  document.getElementById('bae-weight-preview').textContent=m.valid?prompt(m):'배점 합계가 전체 만점과 같아지면 프롬프트가 다시 나타나요.';if(window.baePaintShort)window.baePaintShort();};
  window.baeCopyWeights=function(btn){var m=model();if(!m||!m.valid){window.baePaintWeights();return;}var t=prompt(m);function done(){btn.textContent='복사 완료 — 코덱스에 붙여넣으세요';}function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();if(ok)done();else{btn.textContent='오른쪽 프롬프트를 선택해 복사하세요';}}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done).catch(fallback);else fallback();};
 })();
 (function(){'use strict';
@@ -24,7 +24,13 @@
   var B=val(f,'levels')||'우수·보통·미흡·근거 미제시';
   var C=val(f,'exclude');
   var t='이 과제 안내로 보고서 채점용 루브릭 초안을 만들어 줘. '+A+'에 대해 '+B+'의 기준을 구체적으로 써 줘. ';
-  t+=C?josa(C,'은','는')+' 교수자가 별도로 평가하니 제외하고, 배점은 아직 정하지 마.':'배점은 아직 정하지 마.';
+  var tg=f.elements.namedItem('withWeights');
+  if(!(tg&&tg.checked)){t+=C?josa(C,'은','는')+' 교수자가 별도로 평가하니 제외하고, 배점은 아직 정하지 마.':'배점은 아직 정하지 마.';return t;}
+  if(C)t+=josa(C,'은','는')+' 교수자가 별도로 평가하니 AI가 점수를 매기지 마. ';
+  var w=document.getElementById('bae-weight-form');var lines=[];var total='';
+  if(w){var ns=['structure','coherence','accuracy','richness','collaboration','deadline'];total=val(w,'total');
+   ns.forEach(function(n){var l=val(w,'label_'+n),v=val(w,n);if(l&&v!=='')lines.push(l+': '+v+'점');});}
+  t+='아래 배점도 함께 반영해서 평가요소별 수준에 따른 점수 기준까지 제안하고, 배점 합계를 보여 줘. 정해진 배점을 임의로 바꾸지 마.\n\n전체 만점: '+(total||'?')+'점\n'+lines.join('\n');
   return t;}
  window.baePaintShort=function(){var p=document.getElementById('bae-short-preview');if(p)p.textContent=build();};
  window.baeCopyShort=function(btn){var t=build();function done(){btn.textContent='복사 완료 — 코덱스에 붙여넣으세요';}function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();if(ok)done();else btn.textContent='오른쪽 프롬프트를 선택해 복사하세요';}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done).catch(fb);else fb();};

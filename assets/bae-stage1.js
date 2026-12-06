@@ -113,3 +113,5 @@ function scan(r){(r||document).querySelectorAll('img[onclick^="baeZoom"]').forEa
 document.addEventListener('DOMContentLoaded',function(){scan();});
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('img[onclick^="baeZoom"]'))tag(n);else if(n.querySelectorAll)scan(n);}});});}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('details,.section-header,.section-head');if(t)setTimeout(scan,50);});})();
+window.baeCar=function(btn,dir){var car=btn.closest('.bz-car'),t=car.querySelector('.bz-track');t.scrollBy({left:dir*t.clientWidth,behavior:'smooth'});};
+document.addEventListener('scroll',function(e){var t=e.target;if(!t.classList||!t.classList.contains('bz-track'))return;var car=t.closest('.bz-car'),c=car&&car.querySelector('.bz-cnt');if(!c)return;var n=t.children.length,i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth))+1;c.textContent=i+' / '+n;},true);

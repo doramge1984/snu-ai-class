@@ -566,3 +566,28 @@ footer a.kakao-btn:hover{filter:brightness(.96)}
 #tabbar:not(.show-more) .tab.t-only:not(.active){display:none!important}
 #tabbar .tab-more{font:inherit;font-size:13px;font-weight:700;border:1px dashed #b0b7c3;background:#fff;color:#5f6368;border-radius:999px;padding:6px 14px;cursor:pointer;align-self:center;white-space:nowrap}
 #tabbar .tab-more:hover{background:#f1f3f4}
+
+/* 오늘의 흐름 웹PPT (bd-page 안) */
+.bd-page .fq-q{font-size:clamp(28px,3.6vw,46px);font-weight:800;line-height:1.3;color:#14123a;margin:6px 0 14px;word-break:keep-all}
+.bd-page .fq-q em{font-style:normal;color:#c0392b}
+.bd-page .fq-sub{font-size:clamp(14px,1.35vw,18px);color:#5b5666;line-height:1.7;word-break:keep-all}
+.bd-page .fq-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin-top:18px;align-items:stretch}
+.bd-page .fq-col{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 10px 26px rgba(60,40,10,.08);text-align:left}
+.bd-page .fq-col h4{margin:0 0 10px;font-size:16px}
+.bd-page .fq-col.now{border:2px solid #e7ded0}.bd-page .fq-col.now h4{color:#8a8494}
+.bd-page .fq-col.new{border:2px solid #c0392b}.bd-page .fq-col.new h4{color:#c0392b}
+.bd-page .fq-row{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:14.5px;line-height:1.5;word-break:keep-all}
+.bd-page .fq-row i{flex:0 0 34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;background:#f6f1e8}
+.bd-page .fq-col.new .fq-row i{background:#fdebe8}
+.bd-page .fq-arrow{align-self:center;font-size:30px;color:#c0392b;font-weight:800}
+.bd-page .fq-three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;text-align:left}
+.bd-page .fq-card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 10px 26px rgba(60,40,10,.08);border-top:5px solid #c0392b}
+.bd-page .fq-card .n{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#c0392b}
+.bd-page .fq-card .ic{font-size:32px;margin:6px 0}
+.bd-page .fq-card h4{margin:0 0 6px;font-size:17px;word-break:keep-all}
+.bd-page .fq-card p{margin:0;color:#5b5666;font-size:13.5px;line-height:1.6;word-break:keep-all}
+.bd-page .fq-card .say{display:inline-block;margin-top:10px;background:#14123a;color:#fff;border-radius:8px;padding:4px 10px;font-size:12.5px}
+.bd-page .fq-files{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:flex-start}
+.bd-page .fq-file{background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 8px 20px rgba(60,40,10,.08);font-weight:700;font-size:14px}
+.bd-page .fq-file span{display:block;font-weight:500;color:#8a8494;font-size:11.5px;margin-top:2px}
+@media(max-width:760px){.bd-page .fq-vs{grid-template-columns:1fr}.bd-page .fq-arrow{transform:rotate(90deg);justify-self:center}.bd-page .fq-three{grid-template-columns:1fr}}

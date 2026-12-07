@@ -103,7 +103,7 @@
   var o=document.createElement('div');o.id='bae-deck';o.className='bae-slide bae-deck';
   o.innerHTML='<div class="bd-pages">'+src.innerHTML+'</div><div class="bs-bar"><button type="button" data-a="prev">◀ 이전</button><span class="bs-ctr"></span><button type="button" data-a="next">다음 ▶</button><button type="button" data-a="close">✕ 닫기</button></div>';
   document.body.appendChild(o);document.body.style.overflow='hidden';
-  var T=document.body.classList.contains('teacher');var pg=Array.prototype.slice.call(o.querySelectorAll('.bd-page'));if(!T){pg.slice(1).forEach(function(x){x.remove()});pg=pg.slice(0,1);o.classList.add('bd-locked');}st={pages:pg,n:0,ctr:o.querySelector('.bs-ctr')};paint();
+  var T=document.body.classList.contains('teacher')||src.hasAttribute('data-open');var pg=Array.prototype.slice.call(o.querySelectorAll('.bd-page'));if(!T){pg.slice(1).forEach(function(x){x.remove()});pg=pg.slice(0,1);o.classList.add('bd-locked');}st={pages:pg,n:0,ctr:o.querySelector('.bs-ctr')};paint();
   o.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(a==='prev')prev();else if(a==='next')next();else if(a==='close')close();else if(e.target.closest('.bd-page')&&!e.target.closest('a'))next();});
   document.addEventListener('keydown',key);};
 })();

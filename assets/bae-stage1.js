@@ -161,7 +161,7 @@ window.baeFlow=function(btn){var src=btn.parentNode.querySelector('.tf-src');if(
   function paint(bar,btn){
     var n=hiddenCount(bar), open=bar.classList.contains('show-more');
     btn.style.display=n?'':'none';
-    btn.textContent=open?'▲ 접기':'🔒 더보기 ('+n+') ▾';
+    btn.textContent=open?'▲ 접기':'⋯ 더보기';
   }
   function setup(){
     var bar=document.getElementById('tabbar'); if(!bar||bar.querySelector('.tab-more'))return;
@@ -169,7 +169,7 @@ window.baeFlow=function(btn){var src=btn.parentNode.querySelector('.tf-src');if(
     btn.addEventListener('click',function(){bar.classList.toggle('show-more');paint(bar,btn);});
     bar.appendChild(btn); paint(bar,btn);
     new MutationObserver(function(){paint(bar,btn);}).observe(bar,{subtree:true,attributes:true,attributeFilter:['class']});
-    new MutationObserver(function(){paint(bar,btn);}).observe(document.body,{attributes:true,attributeFilter:['class']});
+    var wasT=document.body.classList.contains('teacher');new MutationObserver(function(){var t=document.body.classList.contains('teacher');if(t!==wasT){wasT=t;bar.classList.remove('show-more');}paint(bar,btn);}).observe(document.body,{attributes:true,attributeFilter:['class']});
   }
   setup();
   new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});

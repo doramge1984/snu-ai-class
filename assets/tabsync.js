@@ -16,7 +16,7 @@ const app = initializeApp({
 const db = getFirestore(app);
 const auth = getAuth(app);
 const ref = doc(db, 'tabs', 'state');
-const TABS = [['mon', '논평요약'], ['chulje', '출제'], ['thu', '중간고사 채점'], ['final', 'vs 노트북 채점실'], ['gift', '선물']];
+const TABS = [['mon', '논평요약'], ['chulje', '출제'], ['thu', '중간고사 채점'], ['final', 'vs 노트북 채점실']];
 let state = {};
 let user = null;
 

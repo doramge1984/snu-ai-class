@@ -177,14 +177,32 @@
   }
   function askTeacher() {
     if (teacherFrags) { setTeacher(false); return; }
-    var code = prompt('강사 모드 암호를 입력하세요'); if (code === null) return;
-    code = code.trim(); if (!code) return;
+    askCode(function (code) {
     getJSON('teacher.enc').then(function (meta) {
       return derive(code, meta).then(function (key) { return teacherWithKey(meta, key); });
     }).then(function (key) {
       return exportRaw(key).then(function (raw) { store('local', TKEY_STORE, raw); });
     }).then(function () { window.scrollTo({ top: 0, behavior: 'smooth' }); })
       .catch(function () { alert('암호가 맞지 않습니다.'); });
+    });
+  }
+  // 암호 입력 창 (입력한 숫자가 ●로 가려짐)
+  function askCode(done) {
+    var ov = document.createElement('div');
+    ov.setAttribute('style', 'position:fixed;inset:0;z-index:99999;background:rgba(15,15,40,.45);display:flex;align-items:center;justify-content:center');
+    ov.innerHTML = '<form style="background:#fff;border-radius:16px;padding:24px 26px;width:300px;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:inherit">' +
+      '<div style="font-weight:700;font-size:16px;margin-bottom:12px;color:#0F0F70">🔑 강사 모드 암호</div>' +
+      '<input type="password" inputmode="numeric" autocomplete="off" style="width:100%;box-sizing:border-box;font-size:20px;letter-spacing:.3em;padding:10px 12px;border:1px solid #dadce0;border-radius:10px">' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button type="button" data-x style="font:inherit;border:0;background:#f1f3f4;border-radius:999px;padding:8px 16px;cursor:pointer">취소</button>' +
+      '<button type="submit" style="font:inherit;border:0;background:#0F0F70;color:#fff;font-weight:700;border-radius:999px;padding:8px 18px;cursor:pointer">확인</button></div></form>';
+    document.body.appendChild(ov);
+    var f = ov.querySelector('form'), inp = ov.querySelector('input');
+    function close() { ov.remove(); }
+    ov.querySelector('[data-x]').onclick = close;
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    ov.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    f.onsubmit = function (e) { e.preventDefault(); var v = inp.value.trim(); close(); if (v) done(v); };
+    setTimeout(function () { inp.focus(); }, 30);
   }
   function restoreTeacher() {
     var saved = load(TKEY_STORE); if (!saved) return Promise.resolve(false);

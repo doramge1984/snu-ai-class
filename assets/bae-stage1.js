@@ -253,3 +253,12 @@ window.baeFlow=function(btn){var src=btn.parentNode.querySelector('.tf-src');if(
     document.addEventListener('keydown',key); go(0);
   };
 })();
+(function(){function build(src){if(src.dataset.built)return;src.dataset.built=1;
+ var o=document.createElement('div');o.className='bae-slide bae-deck bd-inline';
+ o.innerHTML='<div class="bd-pages">'+src.innerHTML+'</div><div class="bs-bar"><button type="button" data-a="prev">◀ 이전</button><span class="bs-ctr"></span><button type="button" data-a="next">다음 ▶</button></div>';
+ src.parentNode.insertBefore(o,src);var pg=[].slice.call(o.querySelectorAll('.bd-page')),n=0,ctr=o.querySelector('.bs-ctr');
+ function paint(){pg.forEach(function(p,i){p.style.display=i===n?'flex':'none'});ctr.textContent=(n+1)+' / '+pg.length;}
+ o.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(a==='prev'){if(n>0)n--;}else if(a==='next'||(e.target.closest('.bd-page')&&!e.target.closest('a'))){if(n<pg.length-1)n++;}else return;paint();});paint();}
+ function scan(){document.querySelectorAll('.bd-inline-src').forEach(build);}
+ document.addEventListener('DOMContentLoaded',scan);
+ new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});})();

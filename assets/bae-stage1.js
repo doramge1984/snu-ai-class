@@ -148,3 +148,29 @@ window.baeFlow=function(btn){var src=btn.parentNode.querySelector('.tf-src');if(
   }
   new MutationObserver(check).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
+
+/* 탭 바: 잠긴 탭·강사 전용 탭 접기/펼치기 */
+(function(){
+  function hiddenCount(bar){
+    var n=0; bar.querySelectorAll('.tab.locked, .tab.t-only').forEach(function(t){
+      if(t.classList.contains('active'))return;
+      if(t.classList.contains('t-only')&&!document.body.classList.contains('teacher'))return;
+      n++; });
+    return n;
+  }
+  function paint(bar,btn){
+    var n=hiddenCount(bar), open=bar.classList.contains('show-more');
+    btn.style.display=n?'':'none';
+    btn.textContent=open?'▲ 접기':'🔒 더보기 ('+n+') ▾';
+  }
+  function setup(){
+    var bar=document.getElementById('tabbar'); if(!bar||bar.querySelector('.tab-more'))return;
+    var btn=document.createElement('button'); btn.type='button'; btn.className='tab-more';
+    btn.addEventListener('click',function(){bar.classList.toggle('show-more');paint(bar,btn);});
+    bar.appendChild(btn); paint(bar,btn);
+    new MutationObserver(function(){paint(bar,btn);}).observe(bar,{subtree:true,attributes:true,attributeFilter:['class']});
+    new MutationObserver(function(){paint(bar,btn);}).observe(document.body,{attributes:true,attributeFilter:['class']});
+  }
+  setup();
+  new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});
+})();

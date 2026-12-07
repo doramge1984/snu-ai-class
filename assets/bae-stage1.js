@@ -174,3 +174,82 @@ window.baeFlow=function(btn){var src=btn.parentNode.querySelector('.tf-src');if(
   setup();
   new MutationObserver(setup).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* ===== 오늘의 흐름 (4장 큰 그림) ===== */
+(function(){
+  var css=document.createElement('style');
+  css.textContent=`
+#fz{position:fixed;inset:0;z-index:99990;background:radial-gradient(1200px 600px at 80% -10%,#fff6e3,transparent),linear-gradient(#fdfaf4,#f6efe2);display:flex;flex-direction:column;font-family:inherit;color:#1f1d2b}
+#fz .fz-top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;font-size:14px;color:#7a5f2a;font-weight:700}
+#fz .fz-x{border:0;background:#1f1d2b;color:#fff;border-radius:999px;padding:7px 16px;font:inherit;cursor:pointer}
+#fz .fz-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:0 6vw;overflow:auto}
+#fz .fz-slide{width:min(1100px,100%);display:none;animation:fzIn .5s ease}
+#fz .fz-slide.on{display:block}
+@keyframes fzIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#fz .fz-k{font-size:13px;letter-spacing:.18em;color:#c0392b;font-weight:800;margin-bottom:14px}
+#fz h2{font-size:clamp(30px,4.6vw,60px);line-height:1.25;margin:0 0 18px;font-weight:800;color:#14123a;word-break:keep-all}
+#fz h2 em{font-style:normal;color:#c0392b}
+#fz .fz-sub{font-size:clamp(16px,1.6vw,21px);color:#5b5666;line-height:1.7;word-break:keep-all}
+#fz .fz-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch;margin-top:26px}
+#fz .fz-col{background:#fff;border-radius:22px;padding:26px 26px 22px;box-shadow:0 18px 40px rgba(60,40,10,.08)}
+#fz .fz-col h3{margin:0 0 16px;font-size:20px}
+#fz .fz-col.now{border:2px solid #e7ded0}#fz .fz-col.now h3{color:#8a8494}
+#fz .fz-col.new{border:2px solid #c0392b}#fz .fz-col.new h3{color:#c0392b}
+#fz .fz-row{display:flex;gap:12px;align-items:center;margin:12px 0;font-size:17px;line-height:1.5;word-break:keep-all}
+#fz .fz-row b.i{flex:0 0 44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#f6f1e8}
+#fz .fz-col.new .fz-row b.i{background:#fdebe8}
+#fz .fz-arrow{align-self:center;font-size:40px;color:#c0392b;font-weight:800}
+#fz .fz-three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+#fz .fz-card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 18px 40px rgba(60,40,10,.08);border-top:6px solid #c0392b}
+#fz .fz-card .n{font-size:13px;letter-spacing:.12em;font-weight:800;color:#c0392b}
+#fz .fz-card .ic{font-size:44px;margin:10px 0}
+#fz .fz-card h3{margin:0 0 8px;font-size:22px;word-break:keep-all}
+#fz .fz-card p{margin:0;color:#5b5666;font-size:15.5px;line-height:1.6;word-break:keep-all}
+#fz .fz-card .say{display:inline-block;margin-top:12px;background:#14123a;color:#fff;border-radius:10px;padding:6px 12px;font-size:14px}
+#fz .fz-files{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+#fz .fz-file{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 10px 24px rgba(60,40,10,.08);font-weight:700;font-size:15px}
+#fz .fz-file span{display:block;font-weight:500;color:#8a8494;font-size:12.5px;margin-top:2px}
+#fz .fz-bot{display:flex;justify-content:space-between;align-items:center;padding:16px 28px}
+#fz .fz-dots{display:flex;gap:8px}#fz .fz-dots i{width:9px;height:9px;border-radius:50%;background:#d9cfbf}#fz .fz-dots i.on{background:#c0392b;width:26px;border-radius:9px}
+#fz .fz-nav button{border:0;background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-left:8px}
+#fz .fz-lock{font-size:13px;color:#8a8494}
+@media(max-width:820px){#fz .fz-vs{grid-template-columns:1fr}#fz .fz-arrow{transform:rotate(90deg);justify-self:center}#fz .fz-three{grid-template-columns:1fr}}
+`;
+  document.head.appendChild(css);
+  var S=[
+`<div class="fz-k">오늘의 질문</div><h2>기말 보고서 1차 채점,<br><em>AI를 조교로</em> 쓸 수 있을까?</h2><div class="fz-sub">오늘은 실제 수업 자료(과제 안내 · 강의자료 · 2조 보고서)로 직접 해 보고,<br>쓸 만한지는 <b>교수님이 판단</b>하시면 돼요.</div>`,
+`<div class="fz-k">무엇이 달라지나요</div><h2>읽고 기록하는 일은 <em>조교가</em>, 판단은 <em>교수님이</em></h2>
+<div class="fz-vs"><div class="fz-col now"><h3>지금</h3>
+<div class="fz-row"><b class="i">📄</b><span>보고서를 한 편씩 읽고</span></div>
+<div class="fz-row"><b class="i">✍️</b><span>기준표에 근거를 메모하고</span></div>
+<div class="fz-row"><b class="i">📊</b><span>엑셀에 점수를 옮겨 적기</span></div></div>
+<div class="fz-arrow">→</div>
+<div class="fz-col new"><h3>AI 조교와 함께</h3>
+<div class="fz-row"><b class="i">🤖</b><span>조교가 <b>근거 문장 + 강의자료 쪽수</b>를 단 1차 평가표를 만들어 두고</span></div>
+<div class="fz-row"><b class="i">🔍</b><span>교수님은 <b>검토하고 고치고</b></span></div>
+<div class="fz-row"><b class="i">✅</b><span>점수 <b>확정</b>은 교수님이</span></div></div></div>`,
+`<div class="fz-k">오늘 하는 일은 딱 세 가지</div><h2>기준 정하고, 맡기고, 확정해요</h2>
+<div class="fz-three">
+<div class="fz-card"><div class="n">STEP 1</div><div class="ic">📋</div><h3>채점 기준 정하기</h3><p>과제 안내와 강의자료로 루브릭을 만들고, 일하는 규칙을 한 장(AGENTS.md)에 적어요.</p></div>
+<div class="fz-card"><div class="n">STEP 2</div><div class="ic">🔍</div><h3>한마디로 맡겨 보기</h3><p>2조 보고서 한 편으로 시험 채점. 근거가 맞는지 교수님이 확인해요.</p><span class="say">“채점해 줘”</span></div>
+<div class="fz-card"><div class="n">STEP 3</div><div class="ic">📊</div><h3>모아서 확정하기</h3><p>평가표를 엑셀 한 파일로. 점수를 정하는 칸은 교수님 몫이에요.</p><span class="say">“채점기록 정리해 줘”</span></div></div>`,
+`<div class="fz-k">약속</div><h2>방법은 강사가,<br><em>수준과 기준은 교수님이</em></h2><div class="fz-sub">AI는 점수를 정하지 않아요. 오늘 끝나면 교수님 폴더에 이게 남아요.</div>
+<div class="fz-files"><div class="fz-file">📋 루브릭.md<span>채점 기준</span></div><div class="fz-file">📚 자료목록.md<span>강의자료 찾아보기</span></div><div class="fz-file">📄 AGENTS.md<span>조교의 일하는 규칙</span></div><div class="fz-file">🔍 2조_평가표<span>근거가 달린 1차 평가</span></div><div class="fz-file">📊 채점기록.xlsx<span>성적 정리</span></div></div>`
+  ];
+  window.baeStory=function(){
+    var teacher=true; /* 오늘의 흐름은 연수생도 모두 넘겨 볼 수 있음 */
+    var n=S.length, i=0;
+    var ov=document.createElement('div'); ov.id='fz';
+    ov.innerHTML='<div class="fz-top"><span>학습자언어탐구 · 기말 보고서 채점실 · 오늘의 흐름</span><button class="fz-x" type="button">✕ 닫기</button></div><div class="fz-stage">'+
+      S.slice(0,n).map(function(h){return '<div class="fz-slide">'+h+'</div>';}).join('')+'</div><div class="fz-bot"><div class="fz-dots">'+
+      S.slice(0,n).map(function(){return '<i></i>';}).join('')+'</div>'+(teacher?'<div class="fz-nav"><button type="button" data-p>← 이전</button><button type="button" data-n>다음 →</button></div>':'<div class="fz-lock">강사가 화면을 넘겨요</div>')+'</div>';
+    document.body.appendChild(ov);
+    var sl=ov.querySelectorAll('.fz-slide'), dt=ov.querySelectorAll('.fz-dots i');
+    function go(k){i=Math.max(0,Math.min(n-1,k));sl.forEach(function(s,j){s.classList.toggle('on',j===i);});dt.forEach(function(d,j){d.classList.toggle('on',j===i);});}
+    function close(){ov.remove();document.removeEventListener('keydown',key);}
+    function key(e){if(e.key==='Escape')close();else if(!teacher)return;else if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(i+1);}else if(e.key==='ArrowLeft')go(i-1);}
+    ov.querySelector('.fz-x').onclick=close;
+    if(teacher){ov.querySelector('[data-p]').onclick=function(){go(i-1)};ov.querySelector('[data-n]').onclick=function(){go(i+1)};}
+    document.addEventListener('keydown',key); go(0);
+  };
+})();

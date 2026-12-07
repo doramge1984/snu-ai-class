@@ -601,3 +601,4 @@ footer a.kakao-btn:hover{filter:brightness(.96)}
 @media(max-width:760px){.bae-slide.bd-inline{height:auto;min-height:520px}.bd-inline .bd-page{padding:20px}}
 .fq-label{margin:4.8em 0 14px;color:#c0392b;font-weight:800;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.01em}
 .fq-label + .bae-slide.bd-inline{margin-top:0}
+.bd-page .fq-card .say{background:#c0392b;color:#fff;font-weight:700}

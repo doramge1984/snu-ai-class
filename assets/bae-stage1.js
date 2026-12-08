@@ -262,3 +262,21 @@ window.baeFlow=function(btn){var src=btn.parentNode.querySelector('.tf-src');if(
  function scan(){document.querySelectorAll('.bd-inline-src').forEach(build);}
  document.addEventListener('DOMContentLoaded',scan);
  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});})();
+
+/* AS-unit 계산기: "화자: 덩어리 / 덩어리" 줄을 세서 표로 */
+function baeAsCount(btn){
+  var box=btn.closest('.as-calc'), ta=box.querySelector('textarea'), out=box.querySelector('.as-out');
+  var st={}, order=[];
+  ta.value.split('\n').forEach(function(raw){
+    var line=raw.trim(); if(!line||line[0]==='#'||line.indexOf(':')<0) return;
+    var i=line.indexOf(':'), head=line.slice(0,i).trim().split(/\s+/), spk=head[head.length-1];
+    if(!st[spk]){st[spk]=[0,0];order.push(spk);}
+    line.slice(i+1).split('/').forEach(function(u){var w=u.trim().split(/\s+/).filter(Boolean); if(w.length){st[spk][0]++;st[spk][1]+=w.length;}});
+  });
+  if(!order.length){out.innerHTML='<p style="color:#b42318">"화자: 말 / 말" 형식의 줄이 없어요.</p>';return;}
+  var td='style="padding:7px 10px;border-bottom:1px solid #e6e9f0;text-align:center"', tu=0, tw=0;
+  var h='<table style="width:100%;border-collapse:collapse;margin-top:10px"><tr><th '+td+'>화자</th><th '+td+'>AS-unit</th><th '+td+'>어절</th><th '+td+'>평균 어절</th></tr>';
+  order.forEach(function(k){var u=st[k][0],w=st[k][1];tu+=u;tw+=w;h+='<tr><td '+td+'>'+k+'</td><td '+td+'>'+u+'</td><td '+td+'>'+w+'</td><td '+td+'>'+(w/u).toFixed(2)+'</td></tr>';});
+  h+='<tr><td '+td+'><b>전체</b></td><td '+td+'><b>'+tu+'</b></td><td '+td+'><b>'+tw+'</b></td><td '+td+'><b>'+(tw/tu).toFixed(2)+'</b></td></tr></table>';
+  out.innerHTML=h;
+}

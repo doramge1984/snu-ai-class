@@ -64,8 +64,12 @@ const t = await seal(tKey, enc.encode(JSON.stringify(fragments)));
 writeFileSync(join(OUT, 'teacher.enc'), JSON.stringify({ v: 1, iter: ITER, salt: b64(tSalt), iv: b64(t.iv), ct: b64(t.ct) }));
 
 const outFiles = join(OUT, 'files');
+// tools/keep-files.txt 에 적힌 파일은 다시 빌드해도 지우지 않고 그대로 둡니다(다른 작업 대화가 쓰는 파일).
+const keepList = existsSync(join(OUT, 'tools', 'keep-files.txt')) ? readFileSync(join(OUT, 'tools', 'keep-files.txt'), 'utf8').split(/\r?\n/).map((x) => x.trim()).filter(Boolean) : [];
+const kept = keepList.filter((f) => existsSync(join(outFiles, f))).map((f) => [f, readFileSync(join(outFiles, f))]);
 if (existsSync(outFiles)) rmSync(outFiles, { recursive: true });
 mkdirSync(outFiles, { recursive: true });
+for (const [f, buf] of kept) writeFileSync(join(outFiles, f), buf);
 for (const name of names) {
   const f = await seal(siteKey, readFileSync(join(srcFiles, name)));
   const out = new Uint8Array(12 + f.ct.length);

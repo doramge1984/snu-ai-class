@@ -33,31 +33,30 @@
   }
   function build() {
     var pane = document.querySelector('.pane:not([hidden])');
-    var flags = pane ? pane.querySelectorAll('.section [data-flag]') : [];
-    var s = (pane ? pane.id : '') + '|' + flags.length + '|' + document.body.classList.contains('teacher');
+    var secs = pane ? [].filter.call(pane.querySelectorAll('.section'), function (sec) {
+      return sec.querySelector('.section-header') && !sec.closest('details:not([open])') && vis(sec);
+    }) : [];
+    var s = (pane ? pane.id : '') + '|' + secs.map(function (x) { return x.id; }).join(',') + '|' + document.body.classList.contains('teacher');
     if (s === sig) return; sig = s;
     rail.innerHTML = ''; items = [];
-    if (!flags.length) { rail.hidden = true; return; }
-    var lastSec = null;
-    flags.forEach(function (fl) {
-      var sec = fl.closest('.section');
-      if (sec !== lastSec) {
-        lastSec = sec;
-        var badge = sec.querySelector('.section-header .step-badge');
-        var h = document.createElement('div'); h.className = 'fr-sec';
-        h.textContent = badge ? badge.textContent.trim() : '·';
-        h.title = (sec.querySelector('.section-header h2') || {}).textContent || '';
-        h.onclick = function () { go(sec, sec); };
-        rail.appendChild(h);
-      }
-      var label = fl.getAttribute('data-flag');
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'fr-f';
-      b.innerHTML = '<span class="fr-m"></span><span class="fr-tip"></span>';
-      b.firstChild.textContent = mark(label);
-      b.lastChild.textContent = '🚩 ' + label;
-      b.setAttribute('aria-label', label);
-      b.onclick = function () { go(fl, sec); };
-      rail.appendChild(b); items.push({ b: b, el: fl, sec: sec });
+    if (!secs.length || !pane.querySelector('[data-flag]')) { rail.hidden = true; return; }
+    secs.forEach(function (sec) {
+      var badge = sec.querySelector('.section-header .step-badge');
+      var h = document.createElement('div'); h.className = 'fr-sec';
+      h.textContent = badge ? badge.textContent.trim() : '·';
+      h.title = (sec.querySelector('.section-header h2') || {}).textContent || '';
+      h.onclick = function () { go(sec, sec); };
+      rail.appendChild(h);
+      sec.querySelectorAll('[data-flag]').forEach(function (fl) {
+        var label = fl.getAttribute('data-flag');
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'fr-f';
+        b.innerHTML = '<span class="fr-m"></span><span class="fr-tip"></span>';
+        b.firstChild.textContent = mark(label);
+        b.lastChild.textContent = '🚩 ' + label;
+        b.setAttribute('aria-label', label);
+        b.onclick = function () { go(fl, sec); };
+        rail.appendChild(b); items.push({ b: b, el: fl, sec: sec });
+      });
     });
     rail.hidden = false; spy();
   }

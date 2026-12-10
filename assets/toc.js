@@ -35,7 +35,7 @@
     var cap = document.createElement('div'); cap.className = 'toc-cap'; cap.textContent = '이 탭의 순서'; bd.appendChild(cap);
     var n = 0;
     if (pane) pane.querySelectorAll('.section').forEach(function (sec) {
-      if (!visible(sec)) return;
+      if (!visible(sec) || sec.closest('details.more-box')) return;
       var h = sec.querySelector('.section-header h2'); if (!h) return;
       var badge = sec.querySelector('.section-header .step-badge');
       var a = document.createElement('a'); a.href = '#';

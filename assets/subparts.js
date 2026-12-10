@@ -3,6 +3,7 @@
   var COLORS = ['#0F0F70', '#b8862b', '#137333', '#c0392b', '#1a73e8', '#7a5f2a', '#8e44ad', '#00838f'];
   var css = document.createElement('style');
   css.textContent =
+    '[data-flag]{border-left:7px solid #f2b134;background:linear-gradient(90deg,#fff4cc,#fffdf5 70%);padding:10px 14px !important;border-radius:10px}' +
     '.subpart{position:relative;margin:34px 0 0;padding:20px 22px 22px;border-radius:0 18px 18px 18px;border:1.5px solid #e3e6ef;border-left:5px solid var(--spc);background:#fff;box-shadow:0 6px 22px rgba(15,15,112,.07)}' +
     '.subpart.alt{background:#fbfaf6}' +
     '.subpart>.sp-chip{position:absolute;top:18px;left:-92px;width:87px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding-left:12px;box-sizing:border-box;color:#fff;font-weight:800;line-height:1;' +

@@ -40,19 +40,20 @@
 
   function start() {
     if (!subtle) { msg.textContent = '이 브라우저에서는 열 수 없어요. 크롬·엣지·사파리 최신 버전으로 열어 주세요.'; btn.disabled = true; return; }
-    getJSON('content.enc').then(function (meta) {
-      contentMeta = meta;
+    msg.textContent = '자료를 받는 중이에요… (처음엔 1분쯤 걸릴 수 있어요)';
+    var metaP = getJSON('content.enc').then(function (meta) { contentMeta = meta; if (msg.textContent.indexOf('받는 중') >= 0) msg.textContent = ''; return meta; });
+    metaP.then(function (meta) {
       var saved = load(KEY_STORE);
       if (saved) return importRaw(saved).then(unlockWith).catch(function () { forget(KEY_STORE); });
     }).catch(function () { msg.textContent = '자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'; });
 
     gateForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!contentMeta) return;
       var pw = document.getElementById('pw').value.trim();
       if (!pw) return;
-      btn.disabled = true; msg.textContent = ''; btn.textContent = '여는 중…';
-      derive(pw, contentMeta).then(function (key) {
+      btn.disabled = true; btn.textContent = '여는 중…';
+      msg.textContent = contentMeta ? '' : '자료를 받는 중이에요… 잠시만 기다려 주세요';
+      metaP.then(function () { msg.textContent = ''; return derive(pw, contentMeta); }).then(function (key) {
         return unlockWith(key).then(function () {
           var remember = document.getElementById('remember').checked;
           return exportRaw(key).then(function (raw) { store(remember ? 'local' : 'session', KEY_STORE, raw); });

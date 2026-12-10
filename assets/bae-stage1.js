@@ -290,3 +290,7 @@ function baeAsCount(btn){
   h+='<tr><td '+td+'><b>전체</b></td><td '+td+'><b>'+tu+'</b></td><td '+td+'><b>'+tw+'</b></td><td '+td+'><b>'+(tw/tu).toFixed(2)+'</b></td></tr></table>';
   out.innerHTML=h;
 }
+
+window.baeDeck=function(el,d,to){var k=el.closest('.mmd');if(!k)return;var S=k.querySelectorAll('.mm-s'),D=k.querySelectorAll('.dots i'),n=0;S.forEach(function(x,i){if(x.classList.contains('on'))n=i});var m=(to!==undefined)?to:n+d;if(m<0||m>=S.length||m===n)return;S[n].classList.remove('on');void S[m].offsetWidth;S[m].classList.add('on');D.forEach(function(x,i){x.classList.toggle('on',i===m)});};
+window.baeDeckKey=function(e,k){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();baeDeck(k.querySelector('.mm-s'),1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();baeDeck(k.querySelector('.mm-s'),-1)}};
+window.baeDeckFs=function(b){var k=b.closest('.mmd');if(document.fullscreenElement)document.exitFullscreen();else if(k.requestFullscreen)k.requestFullscreen();k.focus();};

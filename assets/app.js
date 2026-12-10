@@ -133,6 +133,39 @@
 
   /* ---------- 암호화된 자료 받기 ---------- */
   var MIME = { pdf: 'application/pdf', zip: 'application/zip', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+
+  /* ---------- 큰 그림 · 영상 · 음성은 화면에 가까워질 때만 받아서 풀기 ---------- */
+  var mediaCache = {}, mDone = new WeakSet(), mSeen = new WeakSet();
+  function loadMedia(el) {
+    if (mDone.has(el)) return; mDone.add(el);
+    var url = el.dataset.media;
+    var p = mediaCache[url] || (mediaCache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.arrayBuffer(); }).then(function (buf) {
+      var u = new Uint8Array(buf); return open(siteKey, u.slice(0, 12), u.slice(12));
+    }).then(function (plain) { return URL.createObjectURL(new Blob([plain], { type: el.dataset.mime || '' })); }));
+    p.then(function (href) {
+      el.src = href;
+      if (el.tagName === 'SOURCE' && el.parentElement && el.parentElement.load) el.parentElement.load();
+    }).catch(function () { mDone.delete(el); delete mediaCache[url]; });
+  }
+  function loadNear(el) {
+    loadMedia(el);
+    var g = el.closest && el.closest('.bz-track, .bz-car');
+    if (g) g.querySelectorAll('[data-media]').forEach(loadMedia);
+  }
+  var mio = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { mio.unobserve(e.target); var t = e.target; if (t.dataset && t.dataset.media) loadNear(t); if (t.__msrc) loadMedia(t.__msrc); } });
+  }, { rootMargin: '900px 1600px' }) : null;
+  function scanMedia(root) {
+    (root || document).querySelectorAll('[data-media]').forEach(function (el) {
+      if (mSeen.has(el)) return; mSeen.add(el);
+      var t = el.tagName === 'SOURCE' ? el.parentElement : el;
+      if (mio) mio.observe(t === el ? el : t); else loadMedia(el);
+      if (t !== el) t.__msrc = el;
+    });
+  }
+  document.addEventListener('play', function (e) { var v = e.target; if (v.querySelectorAll) v.querySelectorAll('source[data-media]').forEach(loadMedia); if (v.dataset && v.dataset.media) loadMedia(v); }, true);
+  new MutationObserver(function () { if (siteKey) scanMedia(); }).observe(document.documentElement, { childList: true, subtree: true });
+
   function fetchFile(a) {
     var url = a.dataset.enc, name = a.dataset.name, ext = name.split('.').pop().toLowerCase();
     var view = a.dataset.view === '1', win = null;
@@ -216,6 +249,7 @@
       t.addEventListener('click', function () { if (t.classList.contains('locked') && !document.body.classList.contains('teacher')) { lockedNote(); return; } showPane(t.dataset.pane); });
     });
     buildOverview();
+    scanMedia();
     try { monSteps = JSON.parse(localStorage.getItem(STEP_STORE) || '{}') || {}; } catch (e) { monSteps = {}; }
     paintMon();
     document.addEventListener('change', function (e) {

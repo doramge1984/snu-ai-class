@@ -50,6 +50,7 @@ const srcFiles = join(SRC, 'files');
 const names = existsSync(srcFiles) ? readdirSync(srcFiles) : [];
 const hashed = (name) => createHash('sha256').update(name).digest('hex').slice(0, 16) + '.enc';
 for (const name of names) html = html.split(`files/${name}.enc`).join(`files/${hashed(name)}`);
+for (let i = 0; i < fragments.length; i++) for (const name of names) fragments[i] = fragments[i].split(`files/${name}.enc`).join(`files/${hashed(name)}`);
 
 // 이전 빌드의 salt를 재사용해, 이미 비밀번호를 기억한 기기의 키가 다시 빌드해도 계속 맞도록 합니다.
 const prevSalt = (f) => { try { return new Uint8Array(Buffer.from(JSON.parse(readFileSync(join(OUT, f), 'utf8')).salt, 'base64')); } catch (e) { return null; } };

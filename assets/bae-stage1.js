@@ -265,10 +265,16 @@ window.baeFlow=function(btn){var src=btn.parentNode.querySelector('.tf-src');if(
 })();
 (function(){function build(src){if(src.dataset.built)return;src.dataset.built=1;
  var o=document.createElement('div');o.className='bae-slide bae-deck bd-inline';
- o.innerHTML='<div class="bd-pages">'+src.innerHTML+'</div><div class="bs-bar"><button type="button" data-a="prev">◀ 이전</button><span class="bs-ctr"></span><button type="button" data-a="next">다음 ▶</button></div>';
+ o.innerHTML='<div class="bd-pages">'+src.innerHTML+'</div><div class="bs-bar"><button type="button" data-a="prev">◀ 이전</button><span class="bs-ctr"></span><button type="button" data-a="next">다음 ▶</button><button type="button" data-a="fs" class="bd-fs" title="전체화면 (Esc로 나가기)">⛶ 전체화면</button></div>';
  src.parentNode.insertBefore(o,src);var pg=[].slice.call(o.querySelectorAll('.bd-page')),n=0,ctr=o.querySelector('.bs-ctr');
  function paint(){pg.forEach(function(p,i){p.style.display=i===n?'flex':'none'});ctr.textContent=(n+1)+' / '+pg.length;}
- o.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(a==='prev'){if(n>0)n--;}else if(a==='next'||(e.target.closest('.bd-page')&&!e.target.closest('a'))){if(n<pg.length-1)n++;}else return;paint();});paint();}
+ o.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(a==='prev'){if(n>0)n--;}else if(a==='fs'){fs();return;}else if(a==='next'||(e.target.closest('.bd-page')&&!e.target.closest('a'))){if(n<pg.length-1)n++;}else return;paint();});
+ var fb=o.querySelector('.bd-fs');function isFs(){return document.fullscreenElement===o||o.classList.contains('bd-max');}
+ function fs(){if(isFs()){if(document.fullscreenElement)document.exitFullscreen();o.classList.remove('bd-max');document.body.style.overflow='';}else if(o.requestFullscreen){o.requestFullscreen().catch(function(){o.classList.add('bd-max');document.body.style.overflow='hidden';});}else{o.classList.add('bd-max');document.body.style.overflow='hidden';}}
+ function upd(){fb.textContent=isFs()?'✕ 나가기':'⛶ 전체화면';}
+ document.addEventListener('fullscreenchange',upd);
+ document.addEventListener('keydown',function(e){if(!isFs())return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();if(n<pg.length-1){n++;paint();}}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();if(n>0){n--;paint();}}else if(e.key==='Escape'&&o.classList.contains('bd-max')){o.classList.remove('bd-max');document.body.style.overflow='';upd();}});
+ var _p=paint;paint=function(){_p();upd();};paint();}
  function scan(){document.querySelectorAll('.bd-inline-src').forEach(build);}
  document.addEventListener('DOMContentLoaded',scan);
  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});})();
@@ -294,3 +300,5 @@ function baeAsCount(btn){
 window.baeDeck=function(el,d,to){var k=el.closest('.mmd');if(!k)return;var S=k.querySelectorAll('.mm-s'),D=k.querySelectorAll('.dots i'),n=0;S.forEach(function(x,i){if(x.classList.contains('on'))n=i});var m=(to!==undefined)?to:n+d;if(m<0||m>=S.length||m===n)return;S[n].classList.remove('on');void S[m].offsetWidth;S[m].classList.add('on');D.forEach(function(x,i){x.classList.toggle('on',i===m)});};
 window.baeDeckKey=function(e,k){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();baeDeck(k.querySelector('.mm-s'),1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();baeDeck(k.querySelector('.mm-s'),-1)}};
 window.baeDeckFs=function(b){var k=b.closest('.mmd');if(document.fullscreenElement)document.exitFullscreen();else if(k.requestFullscreen)k.requestFullscreen();k.focus();};
+
+(function(){var c=document.createElement('style');c.textContent='.bd-inline .bs-bar{position:relative}.bd-inline .bd-fs{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.85}.bd-inline:fullscreen,.bd-inline.bd-max{position:fixed;inset:0;z-index:99998;height:100vh!important;width:100vw;margin:0;border-radius:0;border:0;background:#fbf7ef}.bd-inline:fullscreen .bd-pages,.bd-inline.bd-max .bd-pages{height:calc(100vh - 64px)}.bd-inline:fullscreen .bd-page,.bd-inline.bd-max .bd-page{padding:5vh 7vw;zoom:1.45}.bd-inline:fullscreen .bs-bar,.bd-inline.bd-max .bs-bar{position:absolute;left:0;right:0;bottom:0}';document.head.appendChild(c);})();
